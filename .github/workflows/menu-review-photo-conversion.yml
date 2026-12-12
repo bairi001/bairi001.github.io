@@ -1,0 +1,45 @@
+name: Menu review original photo conversion (no deploy)
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  original-photos:
+    if: github.head_ref == 'preview/menu-v2-production-20261212'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Derive WebP from original store JPEGs, no crop
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/menu-review-photos
+          if ! python3 -c 'import PIL' >/dev/null 2>&1; then
+            python3 -m venv /tmp/menu-review-venv
+            /tmp/menu-review-venv/bin/pip -q install Pillow
+            PYTHON=/tmp/menu-review-venv/bin/python
+          else
+            PYTHON=python3
+          fi
+          "$PYTHON" - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          import base64,hashlib
+          for name in ('shop-access','shop-room','shop-front'):
+              src=Path('assets/img')/(name+'.jpg')
+              out=Path('/tmp/menu-review-photos')/(name+'-menu.webp')
+              im=ImageOps.exif_transpose(Image.open(src)).convert('RGB')
+              before=im.size
+              im.thumbnail((1600,1600),Image.Resampling.LANCZOS)
+              im.save(out,'WEBP',quality=83,method=6)
+              data=out.read_bytes()
+              print('WEBP_META '+name+' '+str(before)+' -> '+str(im.size)+' '+str(len(data))+' SHA256 '+hashlib.sha256(data).hexdigest())
+              encoded=base64.b64encode(data).decode('ascii')
+              for i in range(0,len(encoded),12000):
+                  print('WEBP_CHUNK '+name+' '+str(i//12000)+' '+encoded[i:i+12000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-store-webp-derivatives
+          path: /tmp/menu-review-photos/*.webp
+          retention-days: 7
