@@ -79,7 +79,13 @@ for(const lang of ["ja","en","zh","ko"]){
  assert(JSON.stringify(cards.map(m=>m[1]))===JSON.stringify(expected),file+" recommended order");
  const cardPhotos=cards.map(m=>m[2].match(/<img src="([^"]+)"/)?.[1]);
  assert(new Set(cardPhotos).size===4&&cardPhotos.every(p=>p?.endsWith(".webp")),file+" distinct recommendation WebP paths");
- if(lang==="en")assert(cardPhotos[2]==="/assets/img/aroma-leg-care-new.webp","EN 120 min must depict regular oil care without hot stones");
+ // Approved crops: distinguish trial foot work from body care, and standard oil from paid extras.
+ const approvedPhotos={
+  satisfaction90:"premium-foot.webp", aromaFoot90:"menu-aroma-back.webp",
+  body60:"premium-seitai.webp", trial60:"menu-foot-close.webp",
+  aroma120:"aroma-leg-care-new.webp", aroma60:"neck-oil-care.webp"
+ };
+ expected.forEach((id,i)=>assert(cardPhotos[i]==="/assets/img/"+approvedPhotos[id],file+" wrong recommendation photo for "+id));
  for(const [,id,card] of cards){
   if(service(id)==="set")assert(validParts(card.match(/<p>([^<]+)<\/p>/)?.[1]||"",lang,id,true),file+" card combination "+id);
   const p=byId[id],display=lang==="ja"?p.price.toLocaleString("en-US")+"円":"¥"+p.price.toLocaleString("en-US");

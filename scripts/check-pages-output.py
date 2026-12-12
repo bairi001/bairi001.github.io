@@ -55,8 +55,8 @@ pages = indexed | EXTRA
 resources = {p.relative_to(ROOT).as_posix() for folder in ("assets", "data")
              for p in (ROOT / folder).rglob("*") if p.is_file()}
 expected = pages | resources | {"sitemap.xml", "robots.txt"}
-# Pages may add its own theme stylesheet or omit the domain marker and root README.
-unexpected = actual - expected - {"assets/css/style.css", "CNAME", "README.md"}
+# Pages may add its own theme stylesheet or omit the domain marker.
+unexpected = actual - expected - {"assets/css/style.css", "CNAME"}
 require(not unexpected, f"non-production files {sorted(unexpected)}")
 require(not expected - actual, f"missing files {sorted(expected - actual)}")
 for name in sorted(actual):

@@ -3,3 +3,4 @@ exclude:
   - scripts
   - docs
   - design-qa.md
+  - README.md
