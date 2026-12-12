@@ -16,7 +16,19 @@ GUARD="""<script>
   window.open=()=>{alert(note);return null};
   window.fetch=()=>Promise.reject(new Error(note));
   window.gtag=()=>{};
+  const lockLink=a=>{
+    const raw=a.getAttribute("href");if(!raw||raw.startsWith("#"))return;
+    try{
+      const u=new URL(raw,location.href);
+      if(u.origin===location.origin && /^https?:$/.test(u.protocol))return;
+      if(u.origin==="https://shinyuuan.jp"){a.setAttribute("href",u.pathname+u.search+u.hash);return;}
+    }catch{}
+    a.dataset.reviewUrl=raw;a.setAttribute("href","#review-blocked");
+  };
+  const scan=n=>{if(n.nodeType===1){if(n.matches("a[href]"))lockLink(n);n.querySelectorAll("a[href]").forEach(lockLink);}};
+  new MutationObserver(records=>{for(const m of records){if(m.type==="attributes")scan(m.target);else m.addedNodes.forEach(scan);}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["href"]});
   document.addEventListener("click",e=>{
+    const link=e.target.closest("a[href]");if(link)lockLink(link);
     const a=e.target.closest("a[data-review-url],#webSubmitButton,#submitButton,button[type=submit],input[type=submit]");
     if(a){e.preventDefault();e.stopImmediatePropagation();alert(note);}
   },true);
