@@ -208,7 +208,7 @@ for (const [group, ids] of Object.entries(menuGroups)) {
     const item = byId[id];
     if (!row || !item) return;
     const durationText = group === "set" ? row[2] : row[1];
-    if (!durationText.startsWith(item.duration + "分") || !compact(row[2]).endsWith(item.price + "円")) errors.push("menu.html: " + id + " duration/price mismatch");
+    if (!durationText.startsWith(item.duration + "分") || Number(compact(row[2]).match(/(\d+)円$/)?.[1]) !== item.price) errors.push("menu.html: " + id + " duration/price mismatch");
   });
 }
 expect("index.html", "Recovery 70 home price mismatch", /70分 5800円（税込）<\/span>[\s\S]{0,250}?course=recovery70/);
