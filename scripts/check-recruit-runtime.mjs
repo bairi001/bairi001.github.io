@@ -32,6 +32,8 @@ try {
   const result = spawnSync(browser, [
     "--headless=new",
     "--no-sandbox",
+    "--proxy-server=http://127.0.0.1:1","--proxy-bypass-list=localhost;127.0.0.1",
+    "--disable-sync","--disable-component-update",
     "--disable-gpu",
     "--disable-dev-shm-usage",
     "--dump-dom",

@@ -99,6 +99,6 @@ const faqItems=[...document.querySelectorAll('.faq-item')];
 const syncFaqState=()=>faqItems.forEach((item,index)=>{const q=item.querySelector('.faq-q'),answer=item.querySelector('.faq-a');const qId=`faq-question-${index+1}`,answerId=`faq-answer-${index+1}`;q.type='button';q.id=qId;q.setAttribute('aria-controls',answerId);q.setAttribute('aria-expanded',String(item.classList.contains('open')));answer.id=answerId;answer.setAttribute('role','region');answer.setAttribute('aria-labelledby',qId);const icon=q.querySelector('.faq-toggle-icon');if(icon)icon.setAttribute('aria-hidden','true');});
 syncFaqState();faqItems.forEach(item=>item.querySelector('.faq-q').addEventListener('click',()=>{const wasOpen=item.classList.contains('open');faqItems.forEach(other=>other.classList.remove('open'));if(!wasOpen)item.classList.add('open');syncFaqState();}));
 </script>
-<script src="assets/language-routing.js"></script>
+<script src="assets/language-routing.js?v=20261212-m2"></script>
 </body>
 </html>

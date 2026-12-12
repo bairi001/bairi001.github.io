@@ -29,6 +29,8 @@ const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "1
 const dump = url => spawnSync(browser, [
   "--headless=new",
   "--no-sandbox",
+    "--proxy-server=http://127.0.0.1:1","--proxy-bypass-list=localhost;127.0.0.1",
+    "--disable-sync","--disable-component-update",
   "--disable-gpu",
   "--disable-dev-shm-usage",
   "--dump-dom",

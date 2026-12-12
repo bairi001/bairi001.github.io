@@ -5,7 +5,7 @@ const root = new URL("../", import.meta.url);
 const prices = JSON.parse(await readFile(new URL("data/prices.json", root), "utf8"));
 const files = Object.fromEntries(
   await Promise.all(
-    ["menu.html", "aroma-oil-kamata.html", "ashitsubo-fukurahagi.html", "bodycare-kamata.html", "kamata-late-night.html", "en/index.html", "en/foot-massage-kamata.html", "en/late-night-massage-kamata.html", "en/haneda-kamata-massage.html", "booking.html", "zh/index.html", "ko/index.html"].map(async file => [
+    ["index.html", "menu.html", "aroma-oil-kamata.html", "ashitsubo-fukurahagi.html", "bodycare-kamata.html", "kamata-late-night.html", "en/index.html", "en/foot-massage-kamata.html", "en/late-night-massage-kamata.html", "en/haneda-kamata-massage.html", "booking.html", "zh/index.html", "ko/index.html"].map(async file => [
       file,
       await readFile(new URL(file, root), "utf8")
     ])
@@ -14,6 +14,10 @@ const files = Object.fromEntries(
 
 const byId = Object.fromEntries(prices.items.map(item => [item.id, item]));
 const errors = [];
+for (const [alias, id] of Object.entries(prices.aliases ?? {})) {
+  if (!byId[id] || byId[alias]) errors.push(`Invalid legacy price ID alias: ${alias}`);
+  else byId[alias] = byId[id];
+}
 const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const compact = value => value.replace(/,/g, "").replace(/\s+/g, " ");
 
@@ -36,15 +40,7 @@ function htmlPattern(label, id) {
   return new RegExp(`${escape(label)}[\\s\\S]{0,180}?(?:${duration(id)}(?:分钟|분|分|min))?[\\s\\S]{0,100}?(?:¥)?${price(id)}(?:円)?`, "i");
 }
 
-// Japanese menu: only assert entries that are rendered there.
-expect("menu.html", "整体60分价格不一致", /整体ボディケア[\s\S]{0,1200}?60分<\/th><td>4500円/i);
-expect("menu.html", "足裏45分价格不一致", /足裏リフレクソロジー[\s\S]{0,1200}?45分<\/th><td>3980円/i);
-expect("menu.html", "足裏60分价格不一致", /足裏リフレクソロジー[\s\S]{0,1200}?60分<\/th><td>4980円/i);
-expect("menu.html", "香薰60分价格不一致", /アロマリンパ・オイル[\s\S]{0,1200}?60分<\/th><td>5500円/i);
-expect("menu.html", "香薰90分价格不一致", /アロマリンパ・オイル[\s\S]{0,1200}?90分<\/th><td>7800円/i);
-expect("menu.html", "香薰120分价格不一致", /アロマリンパ・オイル[\s\S]{0,1200}?120分<\/th><td>9980円/i);
-expect("menu.html", "香薰＋足裏90分价格不一致", /アロマオイル60分 \+ 足裏30分[\s\S]{0,100}?90分 7800円/i);
-expect("menu.html", "整体＋足裏90分价格不一致", /整体60分 \+ 足裏30分[\s\S]{0,100}?90分 6800円/i);
+// Exact 17-row visible-price assertions below supersede distance-limited menu checks.
 expect("menu.html", "深夜费不一致", new RegExp(`深夜料金（23:00以降にご来店の場合）[\\s\\S]{0,80}?${prices.lateNightFee.price}円`));
 
 // CRO value disclosures: keep free inclusions separate from paid options and preserve added time.
@@ -114,7 +110,7 @@ expect("booking.html", "Body Care 30 ID/price/duration or label mismatch", /key:
 expect("booking.html", "Body Care 60 label mismatch", /key:"body60",min:60,price:4500,en:"Body Care 60 min"/);
 expect("booking.html", "Body Care 90 label mismatch", /key:"body90",min:90,price:6800,en:"Body Care 90 min"/);
 expect("booking.html", "Trial set Body Care label mismatch", /key:"trial60",min:60,price:4800,en:"Trial Course — Body Care 30 \+ Foot 30 \(60 min\)"/);
-expect("booking.html", "Recovery set Body Care label mismatch", /key:"recovery70",min:70,price:5500,en:"Recovery Course — Body Care 30 \+ Foot 30 \+ Head 10 \(70 min\)"/);
+expect("booking.html", "Recovery set Body Care label mismatch", /key:"recovery70",min:70,price:5800,en:"Recovery Course — Body Care 30 \+ Foot 30 \+ Head 10 \(70 min\)"/);
 expect("booking.html", "Legs set Body Care label mismatch", /key:"legs80",min:80,price:6280,en:"Swollen Legs & Stiff Shoulders — Body Care 40 \+ Foot 40 \(80 min\)"/);
 expect("booking.html", "Premium set Body Care label mismatch", /key:"satisfaction90",min:90,price:6800,en:"Premium Satisfaction — Body Care 60 \+ Foot 30 \(90 min\)"/);
 
@@ -146,7 +142,6 @@ expect("en/index.html", "English shared free-value note missing", /Treatment wea
 
 // English intent-page cards must quote their real course price and preserve
 // the course preselection ID (including the 70-minute set).
-const extraVisiblePrices = { foot30: 2800, recovery70: 5500 };
 for (const [file, origin, courseIds] of [
   ["en/haneda-kamata-massage.html", "en/haneda-kamata-massage", ["body60", "foot60", "aroma60", "recovery70"]],
   ["en/late-night-massage-kamata.html", "en/late-night-massage-kamata", ["body60", "foot60", "aroma60"]],
@@ -156,7 +151,7 @@ for (const [file, origin, courseIds] of [
   for (const id of courseIds) {
     const card = cards.find(x => x.includes(`course=${id}&amp;origin=${origin}&amp;cta=`));
     if (!card) { errors.push(`${file}: missing preselected ${id} price card`); continue; }
-    const expected = byId[id]?.price ?? extraVisiblePrices[id];
+    const expected = byId[id]?.price;
     if (expected == null || !card.includes(`¥${expected.toLocaleString("en-US")}`)) {
       errors.push(`${file}: ${id} displayed price does not match current course price`);
     }
@@ -180,6 +175,37 @@ expect("ko/index.html", "Korean Body Care 30 scope missing", /30분은 상반신
 if (/Pressure Point Body Massage/.test(files["booking.html"])) errors.push("booking.html: legacy Pressure Point Body Massage label must not remain in customer-facing booking copy");
 if (/Pressure Point Body Massage/.test(files["zh/index.html"])) errors.push("zh/index.html: legacy Pressure Point Body Massage label must not remain");
 if (/Pressure Point Body Massage/.test(files["ko/index.html"])) errors.push("ko/index.html: legacy Pressure Point Body Massage label must not remain");
+
+// Full 17-course master-price and existing Japanese menu coverage.
+// Legacy bodyFoot90 is an alias, not an extra purchasable course.
+const menuGroups = {
+  set: ["trial60", "recovery70", "legs80", "satisfaction90", "aromaFoot60", "aromaFoot90", "aromaFoot120"],
+  bodycare: ["body30", "body60", "body90"],
+  foot: ["foot30", "foot45", "foot60"],
+  aroma: ["aroma30", "aroma60", "aroma90", "aroma120"]
+};
+const canonicalIds = Object.values(menuGroups).flat().sort();
+const masterIds = prices.items.map(item => item.id).sort();
+if (JSON.stringify(canonicalIds) !== JSON.stringify(masterIds)) errors.push("data/prices.json: expected exactly 17 unique primary courses");
+if (prices.aliases?.bodyFoot90 !== "satisfaction90") errors.push("data/prices.json: legacy bodyFoot90 alias missing");
+const courseBlock = files["booking.html"].split("const COURSE_GROUPS=")[1]?.split("const ADDONS=")[0] ?? "";
+const courseRecords = [...courseBlock.matchAll(/key:"(\w+)",min:(\d+),price:(\d+),en:"[^"]+",zh:"[^"]+",ko:"[^"]+",ja:"[^"]+"/g)];
+if (JSON.stringify(courseRecords.map(m => m[1]).sort()) !== JSON.stringify(canonicalIds)) errors.push("booking.html: expected 17 unique primary courses with all four language labels");
+for (const [group, ids] of Object.entries(menuGroups)) {
+  const block = files["menu.html"].match(new RegExp('<section[^>]*id="' + group + '"[^>]*>([\\s\\S]*?)</section>'))?.[1] ?? "";
+  const tableRows = [...block.matchAll(/<tr data-id="([^"]+)" data-duration="(\d+)" data-price="(\d+)"><th>([\s\S]*?)<\/th><td>([\s\S]*?)<\/td><td class="v2-row-action">[\s\S]*?<\/td><\/tr>/g)];
+  if (tableRows.length !== ids.length) errors.push("menu.html: " + group + " primary course count mismatch");
+  ids.forEach((id, i) => {
+    const row = tableRows[i];
+    const item = byId[id];
+    if (!row || !item) return;
+    const durationText = group === "set" ? row[5] : row[4];
+    if (row[1] !== id || Number(row[2]) !== item.duration || Number(row[3]) !== item.price || !durationText.startsWith(item.duration + "分") || Number(compact(row[5]).match(/(\d+)円$/)?.[1]) !== item.price) errors.push("menu.html: " + id + " duration/price mismatch");
+  });
+}
+expect("index.html", "Recovery 70 home price mismatch", /70分 5800円（税込）<\/span>[\s\S]{0,250}?course=recovery70/);
+expect("menu.html", "Recovery 70 quick-book price mismatch", /course=recovery70&amp;service=set&amp;origin=menu&amp;cta=course_quick[^>]*>お疲れケア70分 5800円を予約/);
+expect("en/index.html", "Recovery 70 home price mismatch", htmlPattern("Recovery Course — Body Care 30 + Foot 30 + Dry Head Care 10 (70 min)", "recovery70"));
 
 if (errors.length) {
   console.error(`Price consistency check failed:\n- ${errors.join("\n- ")}`);

@@ -120,6 +120,7 @@
 
 <section class="section section-soft" id="menu">
   <div class="container">
+<p class="section-lead"><a class="btn-secondary" href="/ko/menu.html">전체 코스 및 요금</a></p>
     <div class="section-header center"><span class="section-en">Menu &amp; Prices</span><h2 class="section-title">주요 코스와 요금</h2><p class="section-lead">아래 금액은 세금 포함입니다. 23:00 이후에 도착하시는 경우 1인당 심야 요금 ¥800이 추가됩니다.</p></div>
     <div class="recommend-grid">
       <article class="recommend-card"><h3>바디 릴랙세이션 60분</h3><span class="price">¥4,500</span></article>
@@ -204,6 +205,6 @@ const localeMobileNav=document.getElementById("mobileNav");
 function closeNav(){if(!localeHamburger||!localeMobileNav)return;localeHamburger.classList.remove("active");localeMobileNav.classList.remove("open");localeHamburger.setAttribute("aria-expanded","false");}
 if(localeHamburger&&localeMobileNav){localeHamburger.addEventListener("click",()=>{const open=!localeMobileNav.classList.contains("open");localeHamburger.classList.toggle("active",open);localeMobileNav.classList.toggle("open",open);localeHamburger.setAttribute("aria-expanded",open?"true":"false");});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNav();});}
 </script>
-<script src="../assets/language-routing.js"></script>
+<script src="../assets/language-routing.js?v=20261212-m2"></script>
 </body>
 </html>

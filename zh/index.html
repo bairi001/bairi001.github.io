@@ -119,6 +119,7 @@
 
 <section class="section section-soft" id="menu">
   <div class="container">
+<p class="section-lead"><a class="btn-secondary" href="/zh/menu.html">查看全部套餐及价格</a></p>
     <div class="section-header center"><span class="section-en">Menu &amp; Prices</span><h2 class="section-title">主要套餐与价格</h2><p class="section-lead">以下均为含税价格。若到店时间为23:00或之后，每位客人另收深夜费¥800。</p></div>
     <div class="recommend-grid">
       <article class="recommend-card"><h3>身体放松 60分钟</h3><span class="price">¥4,500</span></article>
@@ -203,6 +204,6 @@ const localeMobileNav=document.getElementById("mobileNav");
 function closeNav(){if(!localeHamburger||!localeMobileNav)return;localeHamburger.classList.remove("active");localeMobileNav.classList.remove("open");localeHamburger.setAttribute("aria-expanded","false");}
 if(localeHamburger&&localeMobileNav){localeHamburger.addEventListener("click",()=>{const open=!localeMobileNav.classList.contains("open");localeHamburger.classList.toggle("active",open);localeMobileNav.classList.toggle("open",open);localeHamburger.setAttribute("aria-expanded",open?"true":"false");});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNav();});}
 </script>
-<script src="../assets/language-routing.js"></script>
+<script src="../assets/language-routing.js?v=20261212-m2"></script>
 </body>
 </html>

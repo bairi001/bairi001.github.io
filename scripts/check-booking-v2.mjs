@@ -98,7 +98,7 @@ requireText("assets/booking-mobile-preview.js", preview, 'hours.style.whiteSpace
 requireText("booking.html",bookingHtml,'formTitle:"ご希望の日時を選択"',"short Japanese booking heading");
 forbidText("booking.html",bookingHtml,'id="secondCourseDifferent"',"guest 2 must not be forced into separate course selection");
 forbidText("booking.html",bookingHtml,"03-6874-6808 ↗","external-link arrow must not label phone dial");
-for (const marker of ['id="latePhoneHint"', 'id="sameDayCallHint"', '<script src="assets/booking-mobile-preview.js"></script>']) {
+for (const marker of ['id="latePhoneHint"', 'id="sameDayCallHint"', '<script src="assets/booking-mobile-preview.js?v=20261212-m2"></script>']) {
   requireText("booking.html",bookingHtml,marker,"preview UI element " + marker);
 }
 forbidText("booking.html", bookingHtml, 'id="nominationOptions"', "staff nomination selector must not appear");
@@ -108,7 +108,7 @@ requireText("booking.html", bookingHtml, 'return "none";', "legacy Apps Script b
 const menuHtml = await read("menu.html");
 forbidText("menu.html", menuHtml, "<th>スタッフ指名</th>", "unavailable staff nomination fee");
 forbidText("menu.html", menuHtml, "<th>店長指名</th>", "unavailable manager nomination fee");
-requireText("booking.html", bookingHtml, '<script src="assets/booking-mode.js"></script>', "booking-mode runtime include");
+requireText("booking.html", bookingHtml, '<script src="assets/booking-mode.js?v=20261212-m2"></script>', "booking-mode runtime include");
 requireText("booking.html", bookingHtml, "FORM_LIVE_TESTED = true", "live-tested web form lock");
 requireText("booking.html", bookingHtml, '<meta name="robots" content="noindex,follow">', "booking page remains noindex");
 for (const [text, label] of [
@@ -166,6 +166,42 @@ for (const language of ["en", "zh", "ja", "ko"]) {
   const end = bookingHtml.indexOf("\n});", start);
   const i18nBlock = start < 0 || end < 0 ? "" : bookingHtml.slice(start, end);
   requireText("booking.html", i18nBlock, "whatsappSendHint:", `${language} translated WhatsApp send notice`);
+}
+
+// Verify selected-course summary from the actual production booking source.
+// No network, booking submission, or production analytics is involved.
+try {
+  const groupsStart=bookingHtml.indexOf("const COURSE_GROUPS=");
+  const groupsEnd=bookingHtml.indexOf("const ADDONS=",groupsStart);
+  const groupsSource=bookingHtml.slice(groupsStart,groupsEnd);
+  const courses=new Script(groupsSource+"\nCOURSE_GROUPS.flatMap(group=>group.items)").runInNewContext({});
+  const summaryStart=bookingHtml.indexOf("function updateSelectedCourseSummary(){");
+  const summaryEnd=bookingHtml.indexOf("function updatePreview(){",summaryStart);
+  const summarySource=bookingHtml.slice(summaryStart,summaryEnd);
+  const nodes=Object.fromEntries(["selectedCourseSummary","selectedCourseName","selectedCourseDetail","changeCourseButton"].map(id=>[id,{hidden:false,textContent:""}]));
+  const labels={ja:"コースを変更",en:"Change course",zh:"更换套餐",ko:"코스 변경"};
+  const durations={ja:"分",en:" min",zh:"分钟",ko:"분"};
+  let active=null;
+  const ctx={lang:"en",selectedCourse:()=>active,$:id=>nodes[id],money:n=>"¥"+n.toLocaleString("en-US")};
+  const script=new Script(summarySource+"\nupdateSelectedCourseSummary()");
+  let verified=0;
+  for(const language of Object.keys(labels)){
+    ctx.lang=language;
+    for(const course of courses){
+      active=course;
+      script.runInNewContext(ctx);
+      if(nodes.selectedCourseSummary.hidden||nodes.selectedCourseName.textContent!==course[language]||!nodes.selectedCourseDetail.textContent.includes(course.min+durations[language])||!nodes.selectedCourseDetail.textContent.includes(ctx.money(course.price))||nodes.changeCourseButton.textContent!==labels[language])throw new Error(language+":"+course.key+" summary mismatch");
+      verified++;
+    }
+  }
+  active=null;
+  script.runInNewContext(ctx);
+  if(!nodes.selectedCourseSummary.hidden||verified!==68)throw new Error("empty state or 68-course-language coverage mismatch");
+  requireText("booking.html",bookingHtml,'selectTime:"Select time"',"short English time placeholder");
+  requireText("booking.html",bookingHtml,'id="changeCourseButton"',"course change button");
+  requireText("booking.html",bookingHtml,'updateSelectedCourseSummary();',"course summary bound to original preview update");
+} catch(error) {
+  errors.push("booking.html: selected-course summary check failed: "+error.message);
 }
 
 if (errors.length) {

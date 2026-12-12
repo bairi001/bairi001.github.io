@@ -2,17 +2,97 @@
   "currency": "JPY",
   "taxIncluded": true,
   "items": [
-    { "id": "body60", "duration": 60, "price": 4500 },
-    { "id": "foot45", "duration": 45, "price": 3980 },
-    { "id": "foot60", "duration": 60, "price": 4980 },
-    { "id": "aroma60", "duration": 60, "price": 5500 },
-    { "id": "aroma90", "duration": 90, "price": 7800 },
-    { "id": "aroma120", "duration": 120, "price": 9980 },
-    { "id": "aromaFoot90", "duration": 90, "price": 7800 },
-    { "id": "bodyFoot90", "duration": 90, "price": 6800 }
+    {
+      "id": "trial60",
+      "duration": 60,
+      "price": 4800
+    },
+    {
+      "id": "recovery70",
+      "duration": 70,
+      "price": 5800
+    },
+    {
+      "id": "legs80",
+      "duration": 80,
+      "price": 6280
+    },
+    {
+      "id": "satisfaction90",
+      "duration": 90,
+      "price": 6800
+    },
+    {
+      "id": "aromaFoot60",
+      "duration": 60,
+      "price": 5300
+    },
+    {
+      "id": "aromaFoot90",
+      "duration": 90,
+      "price": 7800
+    },
+    {
+      "id": "aromaFoot120",
+      "duration": 120,
+      "price": 10500
+    },
+    {
+      "id": "body30",
+      "duration": 30,
+      "price": 2400
+    },
+    {
+      "id": "body60",
+      "duration": 60,
+      "price": 4500
+    },
+    {
+      "id": "body90",
+      "duration": 90,
+      "price": 6800
+    },
+    {
+      "id": "foot30",
+      "duration": 30,
+      "price": 2800
+    },
+    {
+      "id": "foot45",
+      "duration": 45,
+      "price": 3980
+    },
+    {
+      "id": "foot60",
+      "duration": 60,
+      "price": 4980
+    },
+    {
+      "id": "aroma30",
+      "duration": 30,
+      "price": 2980
+    },
+    {
+      "id": "aroma60",
+      "duration": 60,
+      "price": 5500
+    },
+    {
+      "id": "aroma90",
+      "duration": 90,
+      "price": 7800
+    },
+    {
+      "id": "aroma120",
+      "duration": 120,
+      "price": 9980
+    }
   ],
   "lateNightFee": {
     "startsAt": "23:00",
     "price": 800
+  },
+  "aliases": {
+    "bodyFoot90": "satisfaction90"
   }
 }

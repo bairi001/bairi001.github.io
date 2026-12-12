@@ -406,14 +406,14 @@ try {
 }
 
 const sitemap = await readFile(path.join(root, "sitemap.xml"), "utf8");
-for (const url of ["/", "/en/", "/zh/", "/ko/"]) {
+for (const url of ["/", "/en/", "/zh/", "/ko/", "/menu.html", "/en/menu.html", "/zh/menu.html", "/ko/menu.html"]) {
   if (!sitemap.includes(`<loc>https://shinyuuan.jp${url}</loc>`)) {
     report(path.join(root, "sitemap.xml"), `missing localized URL ${url}`);
   }
 }
 for (const hreflang of ["ja", "en", "zh-Hans", "ko", "x-default"]) {
   const count = [...sitemap.matchAll(new RegExp(`hreflang="${hreflang}"`, "g"))].length;
-  if (count !== 4) report(path.join(root, "sitemap.xml"), `expected 4 ${hreflang} alternates, found ${count}`);
+  if (count !== 8) report(path.join(root, "sitemap.xml"), `expected 8 ${hreflang} alternates (4 homes + 4 menus), found ${count}`);
 }
 
 const robots = await readFile(path.join(root, "robots.txt"), "utf8");

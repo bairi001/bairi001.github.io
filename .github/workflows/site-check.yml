@@ -20,6 +20,8 @@ jobs:
         run: node scripts/check-site.mjs
       - name: Check prices
         run: node scripts/check-prices.mjs
+      - name: Check four-language Menu V2
+        run: node scripts/check-menu-v2.mjs
       - name: Check SEO consistency
         run: node scripts/check-seo.mjs
       - name: Check final freeze guards
@@ -34,7 +36,17 @@ jobs:
         run: node scripts/check-booking-status-v5.mjs
       - name: Run Smart Booking V2 in headless Chromium
         run: node scripts/check-booking-runtime.mjs
+      - name: Run Menu V2 in isolated Chromium
+        run: node scripts/check-menu-v2-runtime.mjs
       - name: Check Recruit Direct Apply V2
         run: node scripts/check-recruit-v2.mjs
       - name: Run Recruit Direct Apply V2 in headless Chromium
         run: node scripts/check-recruit-runtime.mjs
+      - name: Build with GitHub Pages Jekyll (validation only)
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+          verbose: false
+      - name: Verify publication boundary and all production assets
+        run: python3 scripts/check-pages-output.py _site
