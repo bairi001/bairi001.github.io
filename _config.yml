@@ -1,0 +1,5 @@
+# Only production files belong on Pages. Keep domain management with GitHub Pages.
+exclude:
+  - scripts
+  - docs
+  - design-qa.md

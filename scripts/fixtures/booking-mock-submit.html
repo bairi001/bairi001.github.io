@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><title>Booking mock transport validation (no live POST)</title></head>
+<head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta data-review-lock http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Booking mock transport validation (no live POST)</title></head>
 <body>
 <iframe id="frame" width="430" height="700" src="/booking.html?lang=ja&course=body60&guests=2&origin=mock-qa&cta=mock-submission" title="Booking form test"></iframe>
 <script>
@@ -55,11 +58,16 @@
       consent.dispatchEvent(new win.Event("change",{bubbles:true}));
       const submit = doc.getElementById("webSubmitButton");
       if (!submit || submit.disabled) throw new Error("Web submit button unavailable");
-      submit.click();
+      if (!win.__isolatedReview || win.dataLayer || doc.querySelector('script[src*="googletagmanager"]')) {
+        throw new Error("Mock requires an analytics-free isolated review frame");
+      }
+      // The review middleware blocks all clicks that would submit. Only invoke
+      // the handler after installing the in-memory transport above.
+      win.submitWebForm();
       setTimeout(() => {
         try {
           const p=seen[0];
-          const ok=seen.length===1 && p?.courseId==="body60" && p?.guests==="2" &&
+          const ok=!win.dataLayer && seen.length===1 && p?.courseId==="body60" && p?.guests==="2" &&
             p?.sameRoomRequested === true && p?.note?.includes("mock transport test") &&
             p?.submissionId && !Object.hasOwn(p,"secondCourseId") &&
             doc.getElementById("webSubmitButton").disabled;

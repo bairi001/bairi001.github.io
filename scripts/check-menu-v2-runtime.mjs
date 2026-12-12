@@ -9,11 +9,13 @@ if(!chrome)throw Error("Chrome/Chromium unavailable");
 const port=18779,debug=18780,url="http://127.0.0.1:"+port+"/scripts/fixtures/menu-v2-harness.html";
 const profile=await mkdtemp(path.join(tmpdir(),"menu-v2-chrome-"));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const server=spawn("python3",["scripts/serve-menu-review.py","--port",String(port),"--quiet"],{cwd:root,stdio:"ignore"});
+const server=spawn("python3",["scripts/serve-menu-review.py","--port",String(port),"--quiet","--qa"],{cwd:root,stdio:"ignore"});
 let browser,ws;
 try{
  for(let i=0;i<60;i++){try{if((await fetch(url)).ok)break;}catch{}if(i===59)throw Error("review server did not start");await sleep(100);}
- browser=spawn(chrome,["--headless=new","--no-sandbox","--disable-gpu","--disable-dev-shm-usage","--disable-background-networking","--no-first-run","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1","--window-size=1000,1000","--remote-debugging-port="+debug,"--user-data-dir="+profile,url],{stdio:"ignore"});
+ browser=spawn(chrome,["--headless=new","--no-sandbox",
+    "--proxy-server=http://127.0.0.1:1","--proxy-bypass-list=localhost;127.0.0.1",
+    "--disable-sync","--disable-component-update","--disable-gpu","--disable-dev-shm-usage","--disable-background-networking","--no-first-run","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1","--window-size=1000,1000","--remote-debugging-port="+debug,"--user-data-dir="+profile,url],{stdio:"ignore"});
  let target;
  for(let i=0;i<100;i++){try{const pages=await (await fetch("http://127.0.0.1:"+debug+"/json/list")).json();target=pages.find(p=>p.type==="page"&&p.url===url);if(target)break;}catch{}await sleep(100);}
  if(!target)throw Error("Chrome review target not available");

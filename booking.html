@@ -290,6 +290,7 @@ select:focus,input:focus,textarea:focus{outline:3px solid rgba(23,126,137,.18);b
         <p class="eyebrow" data-i18n="eyebrow">Appointment Request</p>
         <h1 data-i18n="formTitle">Request your preferred time</h1>
         <p data-i18n="formLead">Choose your course and preferred time, then send your request on this website or via WhatsApp. We will check availability and reply to confirm your appointment.</p>
+        <p id="addonEntryHint" class="hint" role="status" hidden></p>
         <div id="selectedCourseSummary" class="selected-course-summary" hidden>
           <div aria-live="polite"><strong id="selectedCourseName"></strong><span id="selectedCourseDetail"></span></div>
           <button type="button" id="changeCourseButton">Change course</button>
@@ -750,6 +751,9 @@ function messageText(){
   return lines.join("\n");
 }
 
+const addonEntry = new URLSearchParams(location.search).get("cta")==="head_addon";
+if(addonEntry) $("extrasSection").open=true;
+
 function updateSelectedCourseSummary(){
   const summary=$("selectedCourseSummary");
   const course=selectedCourse();
@@ -771,6 +775,17 @@ function updateSelectedCourseSummary(){
 
 function updatePreview(){
   updateSelectedCourseSummary();
+  if(addonEntry){
+    const course=selectedCourse();
+    const hint=$("addonEntryHint");
+    hint.hidden=Boolean(course);
+    if(!course)hint.textContent={
+      ja:"まず基本コースをお選びください。下のオプション欄でご希望の追加ケアを選べます。",
+      en:"Choose a main course first, then select your add-ons in the options section below.",
+      zh:"请先选择基础套餐，再在下方的附加项目中选择需要的护理。",
+      ko:"먼저 기본 코스를 선택한 후 아래 옵션에서 원하는 추가 관리를 선택해 주세요."
+    }[lang];
+  }
   const complete=Boolean(selectedCourse()&&$("date").value&&$("time").value&&$("name").value.trim());
   const englishStart=lang==="en"&&typeof window.syaBookingEnglishStart==="function"?window.syaBookingEnglishStart():null;
   const startSummary=$("enSelectedStart");
@@ -999,7 +1014,7 @@ applyLanguage(resolveLanguage());
 applyPairRequestFromUrl();
 updatePreview();
 </script>
-<script src="assets/booking-mode.js"></script>
-<script src="assets/booking-mobile-preview.js"></script>
+<script src="assets/booking-mode.js?v=20261212-m2"></script>
+<script src="assets/booking-mobile-preview.js?v=20261212-m2"></script>
 </body>
 </html>

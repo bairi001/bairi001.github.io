@@ -1,4 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Isolated Menu V2 runtime QA</title></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta data-review-lock http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Isolated Menu V2 runtime QA</title></head>
 <body><pre id="result">Running</pre><script>
 (async()=>{
  const errors=[],results=[],routes={ja:"/menu.html",en:"/en/menu.html",zh:"/zh/menu.html",ko:"/ko/menu.html"};
@@ -7,7 +10,9 @@
  async function frame(url,width){
   const f=document.createElement("iframe");f.style.width=width+"px";f.style.height="880px";f.style.border="0";f.style.display="block";
   const load=new Promise((ok,bad)=>{f.onload=ok;f.onerror=bad});
-  f.src=url;document.body.append(f);await load;await wait(80);return f;
+  f.src=url;document.body.append(f);await load;await wait(80);
+  assert(f.contentWindow.__isolatedReview && !f.contentWindow.dataLayer && !f.contentDocument.querySelector('script[src*="googletagmanager"]'),"unprotected frame "+url);
+  return f;
  }
  try{
   for(const [lang,route] of Object.entries(routes))for(const width of [320,390,430]){
@@ -31,6 +36,7 @@
   for(const lang of Object.keys(routes)){
    const f=await frame("/booking.html?lang="+lang+"&course=recovery70&service=set&origin=menu&cta=qa&guests=2&room=pair",390),d=f.contentDocument,w=f.contentWindow,q=s=>d.querySelector(s);
    try{
+    assert(!q("#extrasSection").open && q("#addonEntryHint").hidden,"normal booking not modified "+lang);
     assert(q("#course").value==="recovery70","preselect "+lang);
     assert(q("#selectedCourseDetail").textContent.includes("5,800"),"recovery price "+lang);
     assert(q("#sameRoom").checked&&!q("#sameRoomSection").hidden,"pair "+lang);
@@ -43,6 +49,27 @@
     assert([...q("#time").options].some(o=>o.value==="1500|01:00 (next day)"),"25:00 "+lang);
     assert(d.documentElement.scrollWidth<=w.innerWidth+2,"booking width "+lang);
     results.push(lang+" booking PASS");
+   }finally{f.remove();}
+  }
+  for(const lang of Object.keys(routes)){
+   const f=await frame("/booking.html?lang="+lang+"&origin=menu&cta=head_addon",390);
+   try{
+    const d=f.contentDocument, hint=d.getElementById("addonEntryHint");
+    assert(d.getElementById("extrasSection").open && !hint.hidden && hint.textContent,lang+" add-on guidance");
+    assert(!d.getElementById("course").value && !d.querySelector("[data-addon]:checked"),lang+" no paid defaults");
+    const select=d.getElementById("course");
+    select.value="body60";select.dispatchEvent(new f.contentWindow.Event("change",{bubbles:true}));
+    assert(hint.hidden && d.getElementById("extrasSection").open,lang+" add-on handoff");
+    results.push(lang+" add-on PASS");
+   }finally{f.remove();}
+  }
+  for(const [name,key] of [["booking-mock-submit","mockSubmit"],["booking-mobile-width-check","mobileCheck"]]){
+   const f=await frame("/scripts/fixtures/"+name+".html",430);
+   try{
+    const status=f.contentDocument.documentElement.dataset;
+    for(let attempt=0;attempt<80&&!status[key];attempt++)await wait(100);
+    assert(status[key]==="pass",name+" "+JSON.stringify(status));
+    results.push(name+" isolated PASS "+(status.mockDetails||""));
    }finally{f.remove();}
   }
  }catch(e){errors.push(e.stack||String(e));}

@@ -98,7 +98,7 @@ requireText("assets/booking-mobile-preview.js", preview, 'hours.style.whiteSpace
 requireText("booking.html",bookingHtml,'formTitle:"ご希望の日時を選択"',"short Japanese booking heading");
 forbidText("booking.html",bookingHtml,'id="secondCourseDifferent"',"guest 2 must not be forced into separate course selection");
 forbidText("booking.html",bookingHtml,"03-6874-6808 ↗","external-link arrow must not label phone dial");
-for (const marker of ['id="latePhoneHint"', 'id="sameDayCallHint"', '<script src="assets/booking-mobile-preview.js"></script>']) {
+for (const marker of ['id="latePhoneHint"', 'id="sameDayCallHint"', '<script src="assets/booking-mobile-preview.js?v=20261212-m2"></script>']) {
   requireText("booking.html",bookingHtml,marker,"preview UI element " + marker);
 }
 forbidText("booking.html", bookingHtml, 'id="nominationOptions"', "staff nomination selector must not appear");
@@ -108,7 +108,7 @@ requireText("booking.html", bookingHtml, 'return "none";', "legacy Apps Script b
 const menuHtml = await read("menu.html");
 forbidText("menu.html", menuHtml, "<th>スタッフ指名</th>", "unavailable staff nomination fee");
 forbidText("menu.html", menuHtml, "<th>店長指名</th>", "unavailable manager nomination fee");
-requireText("booking.html", bookingHtml, '<script src="assets/booking-mode.js"></script>', "booking-mode runtime include");
+requireText("booking.html", bookingHtml, '<script src="assets/booking-mode.js?v=20261212-m2"></script>', "booking-mode runtime include");
 requireText("booking.html", bookingHtml, "FORM_LIVE_TESTED = true", "live-tested web form lock");
 requireText("booking.html", bookingHtml, '<meta name="robots" content="noindex,follow">', "booking page remains noindex");
 for (const [text, label] of [

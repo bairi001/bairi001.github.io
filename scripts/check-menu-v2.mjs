@@ -14,6 +14,35 @@ const ids=Object.keys(byId).sort(),sitemap=await read("sitemap.xml");
 const locations=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 assert(locations.length===22 && new Set(locations).size===22,"22 unique sitemap URLs");
 const service=id=>id.startsWith("aromaFoot")||["trial60","recovery70","legs80","satisfaction90"].includes(id)?"set":id.startsWith("body")?"body":id.startsWith("foot")?"foot":"aroma";
+// Component order, treatment and minutes are contractual even when price and total match.
+const combinations = {
+  trial60: [["body",30],["foot",30]],
+  recovery70: [["body",30],["foot",30],["head",10]],
+  legs80: [["body",40],["foot",40]],
+  satisfaction90: [["body",60],["foot",30]],
+  aromaFoot60: [["oil",30],["foot",30]],
+  aromaFoot90: [["oil",60],["foot",30]],
+  aromaFoot120: [["oil",90],["foot",30]]
+};
+const componentNames = {
+  ja:{body:"整体",foot:"足裏",oil:"アロマオイル",head:"ヘッド"},
+  en:{body:"body",foot:"foot",oil:"aroma oil",head:"head"},
+  zh:{body:"整体",foot:"足底",oil:"精油",head:"头部"},
+  ko:{body:"바디",foot:"발",oil:"아로마 오일",head:"헤드"}
+};
+function validParts(text,lang,id,card=false) {
+  const parts=text.replace('<span class="badge-pop">おすすめ</span>',"").split(/[：｜—]/).at(-1).split(/[+＋]/).map(t=>
+    t.toLowerCase().replace(/\s/g,"").replace(/(?:min|分钟|分|분)$/,""));
+  const expected=combinations[id];
+  return parts.length===expected.length && expected.every(([service,minutes],index)=>{
+    let name=componentNames[lang][service];
+    if(card && lang==="ja" && service==="oil")name="アロマ";
+    if(card && lang==="ko" && service==="oil")name="아로마";
+    if(card && lang==="en" && service==="body")name="body care";
+    return parts[index]===name.replace(/\s/g,"")+minutes;
+  });
+}
+let combinationsChecked=0;
 let total=0,images=0,links=0;
 for(const lang of ["ja","en","zh","ko"]){
  const route=routes[lang],file=route.slice(1),html=await read(file);
@@ -36,13 +65,23 @@ for(const lang of ["ja","en","zh","ko"]){
   const durationText=lang==="ja"&&service(id)!=="set"?label:visible;
   assert(durationText.includes(String(p.duration)+({ja:"分",en:" min",zh:"分钟",ko:"분"}[lang])),file+" visible duration "+id);
   assert(cta.includes("course="+id+"&amp;service="+service(id)+"&amp;origin=menu&amp;cta=course_quick"),file+" course CTA "+id);
+  if(service(id)==="set"){
+   assert(validParts(label,lang,id),file+" combination "+id+" "+label);
+   // In-memory counterexample only. Preserve the total while changing two components.
+   let component=0;
+   const altered=label.replace(/\d+/g,n=>String(Number(n)+([10,-10][component++]??0)));
+   assert(!validParts(altered,lang,id),file+" failed to reject a changed split for "+id);
+   combinationsChecked++;
+  }
   total++;
  }
  const cards=[...html.matchAll(/<article class="v2-card" data-rec="([^"]+)">([\s\S]*?)<\/article>/g)];
  assert(JSON.stringify(cards.map(m=>m[1]))===JSON.stringify(expected),file+" recommended order");
  const cardPhotos=cards.map(m=>m[2].match(/<img src="([^"]+)"/)?.[1]);
  assert(new Set(cardPhotos).size===4&&cardPhotos.every(p=>p?.endsWith(".webp")),file+" distinct recommendation WebP paths");
+ if(lang==="en")assert(cardPhotos[2]==="/assets/img/aroma-leg-care-new.webp","EN 120 min must depict regular oil care without hot stones");
  for(const [,id,card] of cards){
+  if(service(id)==="set")assert(validParts(card.match(/<p>([^<]+)<\/p>/)?.[1]||"",lang,id,true),file+" card combination "+id);
   const p=byId[id],display=lang==="ja"?p.price.toLocaleString("en-US")+"円":"¥"+p.price.toLocaleString("en-US");
   assert(card.includes("<strong>"+display+"</strong>"),file+" recommendation visible price "+id);
   assert(card.includes("course="+id+"&amp;service="+service(id)+"&amp;origin=menu&amp;cta=top_course"),file+" recommendation CTA "+id);
@@ -66,6 +105,8 @@ for(const lang of ["ja","en","zh","ko"]){
   assert((await stat(full)).isFile(),file+" missing original image "+src);images++;
  }
 }
+assert(combinationsChecked===28,"7 combination courses per language");
+console.log("28 combination rows checked, 28 same-total counterexamples rejected in memory.");
 assert(total===68,"four-language course count");
 const en=await read("en/menu.html"),ja=await read("menu.html");
 assert(en.includes("Aroma Oil 120 min")&&en.includes("Aroma Oil 60 min")&&en.includes('<span class="v2-nowrap">Closed Jan 1</span>'),"EN headings and closure");
@@ -84,12 +125,19 @@ async function walk(dir){
  return all;
 }
 const pages=await walk(root);
+const sharedScripts=new Set();
+const version="20261212-m2";
 for(const file of pages){
  const html=await readFile(file,"utf8");
+ for (const [,asset,suffix] of html.matchAll(/<script\b[^>]*src="[^"]*assets\/(language-routing|booking-mode|booking-mobile-preview)\.js([^"]*)"/g)) {
+  assert(suffix==="?v="+version,path.relative(root,file)+" inconsistent version on "+asset);
+  sharedScripts.add(asset);
+ }
  for(const m of html.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>|<article\b[^>]*>[\s\S]*?<\/article>|<div class="premium-alt-booking"[^>]*>[\s\S]*?<\/div>|\{key:"recovery70"[^}]+\}/g)){
   const block=m[0];
   if(/recovery70|Recovery (?:Set|Course)|お疲れケア|疲劳放松|疲劳恢复|피로 케어/i.test(block))
    assert(!/(?:¥\s*5,?500|5,?500\s*円|price:5500|data-price="5500")/.test(block),path.relative(root,file)+" stale recovery70 price");
  }
 }
+assert(sharedScripts.size===3,"expected 3 shared JS assets updated for Menu V2");
 console.log("Menu V2 consistency PASS: "+total+" visible courses, "+links+" attributed booking links, "+images+" existing local image references, "+pages.length+" site HTML files checked, 22 sitemap URLs.");

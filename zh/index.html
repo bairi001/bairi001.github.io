@@ -204,6 +204,6 @@ const localeMobileNav=document.getElementById("mobileNav");
 function closeNav(){if(!localeHamburger||!localeMobileNav)return;localeHamburger.classList.remove("active");localeMobileNav.classList.remove("open");localeHamburger.setAttribute("aria-expanded","false");}
 if(localeHamburger&&localeMobileNav){localeHamburger.addEventListener("click",()=>{const open=!localeMobileNav.classList.contains("open");localeHamburger.classList.toggle("active",open);localeMobileNav.classList.toggle("open",open);localeHamburger.setAttribute("aria-expanded",open?"true":"false");});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNav();});}
 </script>
-<script src="../assets/language-routing.js"></script>
+<script src="../assets/language-routing.js?v=20261212-m2"></script>
 </body>
 </html>

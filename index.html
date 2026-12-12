@@ -379,6 +379,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 const slider=document.getElementById('heroSlider');if(slider){const slides=[...slider.querySelectorAll('.slide')],dots=[...slider.querySelectorAll('.slider-dot')];let current=0,timer;const show=i=>{current=i;slides.forEach((s,n)=>s.classList.toggle('active',n===i));dots.forEach((d,n)=>d.classList.toggle('active',n===i));};const play=()=>{timer=setInterval(()=>show((current+1)%slides.length),5000);};dots.forEach((d,i)=>d.addEventListener('click',()=>{clearInterval(timer);show(i);play();}));slider.addEventListener('mouseenter',()=>clearInterval(timer));slider.addEventListener('mouseleave',play);play();}
 document.querySelectorAll('[data-track]').forEach(el=>el.addEventListener('click',()=>{if(typeof gtag==='function')gtag('event','reservation_click',{method:el.dataset.track});}));
 </script>
-<script src="assets/language-routing.js"></script>
+<script src="assets/language-routing.js?v=20261212-m2"></script>
 </body>
 </html>
