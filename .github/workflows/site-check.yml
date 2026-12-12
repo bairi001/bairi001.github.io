@@ -20,6 +20,8 @@ jobs:
         run: node scripts/check-site.mjs
       - name: Check prices
         run: node scripts/check-prices.mjs
+      - name: Check four-language Menu V2
+        run: node scripts/check-menu-v2.mjs
       - name: Check SEO consistency
         run: node scripts/check-seo.mjs
       - name: Check final freeze guards
