@@ -5,6 +5,9 @@
   const DISMISSED_KEY = "sya_lang_dismissed";
   const ROUTES = { ja: "/", en: "/en/", zh: "/zh/", ko: "/ko/" };
 
+  const MENU_ROUTES = { ja: "/menu.html", en: "/en/menu.html", zh: "/zh/menu.html", ko: "/ko/menu.html" };
+  const pageRoutes = Object.values(MENU_ROUTES).includes(location.pathname) ? MENU_ROUTES : ROUTES;
+
   const normalizeLanguage = value => {
     const code = String(value || "").toLowerCase();
     if (code === "ja" || code.startsWith("ja-")) return { lang: "ja", traditional: false };
@@ -26,7 +29,7 @@
     if (typeof window.gtag === "function") window.gtag("event", name, parameters);
   };
   const destinationWithCurrentQuery = lang => {
-    const destination = new URL(ROUTES[lang], location.origin);
+    const destination = new URL(pageRoutes[lang], location.origin);
     destination.search = location.search;
     return destination.href;
   };
@@ -87,7 +90,7 @@
   const banner = document.createElement("aside");
   banner.className = "language-recommendation";
   banner.setAttribute("aria-label", copy.message);
-  banner.innerHTML = `<span>${copy.message}</span><a href="${ROUTES[detected.lang]}">${copy.action}</a><button type="button" aria-label="${copy.close}">×</button>`;
+  banner.innerHTML = `<span>${copy.message}</span><a href="${pageRoutes[detected.lang]}">${copy.action}</a><button type="button" aria-label="${copy.close}">×</button>`;
 
   banner.querySelector("a").addEventListener("click", event => {
     event.preventDefault();
