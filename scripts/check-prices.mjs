@@ -40,15 +40,7 @@ function htmlPattern(label, id) {
   return new RegExp(`${escape(label)}[\\s\\S]{0,180}?(?:${duration(id)}(?:分钟|분|分|min))?[\\s\\S]{0,100}?(?:¥)?${price(id)}(?:円)?`, "i");
 }
 
-// Japanese menu: only assert entries that are rendered there.
-expect("menu.html", "整体60分价格不一致", /整体ボディケア[\s\S]{0,1200}?60分<\/th><td>4500円/i);
-expect("menu.html", "足裏45分价格不一致", /足裏リフレクソロジー[\s\S]{0,1200}?45分<\/th><td>3980円/i);
-expect("menu.html", "足裏60分价格不一致", /足裏リフレクソロジー[\s\S]{0,1200}?60分<\/th><td>4980円/i);
-expect("menu.html", "香薰60分价格不一致", /アロマリンパ・オイル[\s\S]{0,1200}?60分<\/th><td>5500円/i);
-expect("menu.html", "香薰90分价格不一致", /アロマリンパ・オイル[\s\S]{0,1200}?90分<\/th><td>7800円/i);
-expect("menu.html", "香薰120分价格不一致", /アロマリンパ・オイル[\s\S]{0,1200}?120分<\/th><td>9980円/i);
-expect("menu.html", "香薰＋足裏90分价格不一致", /アロマオイル60分 \+ 足裏30分[\s\S]{0,100}?90分 7800円/i);
-expect("menu.html", "整体＋足裏90分价格不一致", /整体60分 \+ 足裏30分[\s\S]{0,100}?90分 6800円/i);
+// Exact 17-row visible-price assertions below supersede distance-limited menu checks.
 expect("menu.html", "深夜费不一致", new RegExp(`深夜料金（23:00以降にご来店の場合）[\\s\\S]{0,80}?${prices.lateNightFee.price}円`));
 
 // CRO value disclosures: keep free inclusions separate from paid options and preserve added time.
@@ -201,14 +193,14 @@ const courseRecords = [...courseBlock.matchAll(/key:"(\w+)",min:(\d+),price:(\d+
 if (JSON.stringify(courseRecords.map(m => m[1]).sort()) !== JSON.stringify(canonicalIds)) errors.push("booking.html: expected 17 unique primary courses with all four language labels");
 for (const [group, ids] of Object.entries(menuGroups)) {
   const block = files["menu.html"].match(new RegExp('<section[^>]*id="' + group + '"[^>]*>([\\s\\S]*?)</section>'))?.[1] ?? "";
-  const tableRows = [...block.matchAll(/<tr><th>([\s\S]*?)<\/th><td>([\s\S]*?)<\/td><\/tr>/g)];
+  const tableRows = [...block.matchAll(/<tr data-id="([^"]+)" data-duration="(\d+)" data-price="(\d+)"><th>([\s\S]*?)<\/th><td>([\s\S]*?)<\/td><td class="v2-row-action">[\s\S]*?<\/td><\/tr>/g)];
   if (tableRows.length !== ids.length) errors.push("menu.html: " + group + " primary course count mismatch");
   ids.forEach((id, i) => {
     const row = tableRows[i];
     const item = byId[id];
     if (!row || !item) return;
-    const durationText = group === "set" ? row[2] : row[1];
-    if (!durationText.startsWith(item.duration + "分") || Number(compact(row[2]).match(/(\d+)円$/)?.[1]) !== item.price) errors.push("menu.html: " + id + " duration/price mismatch");
+    const durationText = group === "set" ? row[5] : row[4];
+    if (row[1] !== id || Number(row[2]) !== item.duration || Number(row[3]) !== item.price || !durationText.startsWith(item.duration + "分") || Number(compact(row[5]).match(/(\d+)円$/)?.[1]) !== item.price) errors.push("menu.html: " + id + " duration/price mismatch");
   });
 }
 expect("index.html", "Recovery 70 home price mismatch", /70分 5800円（税込）<\/span>[\s\S]{0,250}?course=recovery70/);

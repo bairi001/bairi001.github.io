@@ -270,22 +270,25 @@ for (const [file, html] of Object.entries(indexableHtml)) {
   if (/(指圧|あん摩)/.test(html)) fail(file, "regulated massage-service wording leaked into an indexable page");
 }
 
-if (sitemapUrls.length !== 19) fail("sitemap.xml", `expected 19 indexable URLs after Japanese money-page expansion, found ${sitemapUrls.length}`);
+if (sitemapUrls.length !== 22) fail("sitemap.xml", `expected 22 indexable URLs after Japanese money-page expansion, found ${sitemapUrls.length}`);
 
 const expectedLastmod = {
-  "https://shinyuuan.jp/": "2026-10-07",
-  "https://shinyuuan.jp/menu.html": "2026-10-07",
+  "https://shinyuuan.jp/": "2026-12-12",
+  "https://shinyuuan.jp/menu.html": "2026-12-12",
+  "https://shinyuuan.jp/en/menu.html": "2026-12-12",
+  "https://shinyuuan.jp/zh/menu.html": "2026-12-12",
+  "https://shinyuuan.jp/ko/menu.html": "2026-12-12",
   "https://shinyuuan.jp/ashitsubo-fukurahagi.html": "2026-10-07",
   "https://shinyuuan.jp/bodycare-kamata.html": "2026-10-07",
   "https://shinyuuan.jp/aroma-oil-kamata.html": "2026-10-07",
   "https://shinyuuan.jp/kamata-late-night.html": "2026-10-07",
   "https://shinyuuan.jp/shop.html": "2026-10-06",
   "https://shinyuuan.jp/faq.html": "2026-10-07",
-  "https://shinyuuan.jp/en/": "2026-09-29",
-  "https://shinyuuan.jp/zh/": "2026-10-07",
-  "https://shinyuuan.jp/ko/": "2026-10-07",
+  "https://shinyuuan.jp/en/": "2026-12-12",
+  "https://shinyuuan.jp/zh/": "2026-12-12",
+  "https://shinyuuan.jp/ko/": "2026-12-12",
   "https://shinyuuan.jp/en/late-night-massage-kamata.html": "2026-10-07",
-  "https://shinyuuan.jp/en/haneda-kamata-massage.html": "2026-10-07",
+  "https://shinyuuan.jp/en/haneda-kamata-massage.html": "2026-12-12",
   "https://shinyuuan.jp/en/foot-massage-kamata.html": "2026-10-07",
   "https://shinyuuan.jp/headspa-kamata.html": "2026-10-07"
 };
