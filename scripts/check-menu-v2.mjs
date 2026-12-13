@@ -31,6 +31,11 @@ const componentNames = {
   ko:{body:"바디",foot:"발",oil:"아로마 오일",head:"헤드"}
 };
 function validParts(text,lang,id,card=false) {
+  if(!card){
+    const cells=text.match(/^<span class="set-name">([^<]+)<\/span><span class="set-parts">(.+)<\/span>$/);
+    if(!cells || /[：｜—]/.test(cells[2]))return false;
+    text=cells[2];
+  }
   const parts=text.replace('<span class="badge-pop">おすすめ</span>',"").split(/[：｜—]/).at(-1).split(/[+＋]/).map(t=>
     t.toLowerCase().replace(/\s/g,"").replace(/(?:min|分钟|分|분)$/,""));
   const expected=combinations[id];
@@ -61,7 +66,7 @@ for(const lang of ["ja","en","zh","ko"]){
  assert(JSON.stringify(rows.map(m=>m[1]).sort())===JSON.stringify(ids),file+" course coverage");
  for(const [,id,duration,price,label,visible,cta] of rows){
   const p=byId[id],display=lang==="ja"?p.price.toLocaleString("en-US")+"円":"¥"+p.price.toLocaleString("en-US");
-  assert(+duration===p.duration&&+price===p.price&&visible.endsWith(display),file+" price "+id);
+  assert(+duration===p.duration&&+price===p.price&&(service(id)==="set"?visible.endsWith('<strong class="set-price">'+display+"</strong>"):visible.endsWith(display)),file+" price "+id);
   const durationText=lang==="ja"&&service(id)!=="set"?label:visible;
   assert(durationText.includes(String(p.duration)+({ja:"分",en:" min",zh:"分钟",ko:"분"}[lang])),file+" visible duration "+id);
   assert(cta.includes("course="+id+"&amp;service="+service(id)+"&amp;origin=menu&amp;cta=course_quick"),file+" course CTA "+id);
@@ -81,12 +86,15 @@ for(const lang of ["ja","en","zh","ko"]){
  assert(new Set(cardPhotos).size===4&&cardPhotos.every(p=>p?.endsWith(".webp")),file+" distinct recommendation WebP paths");
  // Approved crops: distinguish trial foot work from body care, and standard oil from paid extras.
  const approvedPhotos={
-  satisfaction90:"course-body-press.webp", aromaFoot90:"course-foot-room.webp",
-  body60:"premium-seitai.webp", trial60:"menu-foot-close.webp",
+  satisfaction90:"course-body-press.webp", aromaFoot90:"aroma-leg-care-new.webp",
+  body60:"premium-seitai.webp", trial60:"course-foot-room.webp",
   aroma120:"course-oil-back.webp", aroma60:"neck-oil-care.webp"
  };
  expected.forEach((id,i)=>assert(cardPhotos[i]==="/assets/img/"+approvedPhotos[id],file+" wrong recommendation photo for "+id));
  for(const [,id,card] of cards){
+  const pair={satisfaction90:"foot-pressure.webp",aromaFoot90:"menu-foot-close.webp"}[id];
+  const pictures=[...card.matchAll(/<img src="([^"]+)"/g)].map(m=>m[1]);
+  assert(pair ? pictures.length===2 && pictures[1]==="/assets/img/"+pair : pictures.length===1,file+" course image set "+id);
   if(service(id)==="set")assert(validParts(card.match(/<p>([^<]+)<\/p>/)?.[1]||"",lang,id,true),file+" card combination "+id);
   const p=byId[id],display=lang==="ja"?p.price.toLocaleString("en-US")+"円":"¥"+p.price.toLocaleString("en-US");
   assert(card.includes("<strong>"+display+"</strong>"),file+" recommendation visible price "+id);
@@ -95,6 +103,7 @@ for(const lang of ["ja","en","zh","ko"]){
  const cat=html.match(/<nav class="v2-jump"[\s\S]*?<\/nav>/)?.[0]||"";
  assert((cat.match(/<a href="#/g)||[]).length===6,file+" six categories");
  const options=html.match(/<section[^>]*id="option"[\s\S]*?<\/section>/)?.[0]||"";
+ assert(!options.includes("<img"),file+" unexpected add-on photo");
  assert((options.match(/class="option-card"/g)||[]).length===6,file+" six option cards");
  assert(html.includes("cta=group_booking&amp;guests=2")&&html.includes("cta=pair_booking&amp;guests=2&amp;room=pair"),file+" distinct group and same-room requests");
  assert(html.includes("privacy.html?lang="+lang),file+" privacy language");

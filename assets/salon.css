@@ -37,21 +37,27 @@ body.salon{
 .salon .v2-section-head{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:baseline;gap:2px 5px;margin:0 0 12px}
 .salon .v2-section-head h2{font:400 27px/1.25 var(--display);color:var(--ink);letter-spacing:-.02em;margin:0}
 .salon .v2-section-head p{font:400 14px/1.4 var(--copy);color:#476059;margin:0}
-.salon .v2-cards{display:flex;gap:18px;align-items:stretch}
-.salon .v2-cards .v2-card{display:flex;flex-direction:column;position:relative;flex:var(--ratio) 1 0;min-width:0;overflow:visible;box-shadow:none;border:0;border-radius:0;background:none}
-.salon .v2-card[data-rec=satisfaction90],.salon .v2-card[data-rec=aroma60]{--ratio:1}
-.salon .v2-card[data-rec=aromaFoot90]{--ratio:1.333333}
-.salon .v2-card[data-rec=body60]{--ratio:1.194286}
-.salon .v2-card[data-rec=trial60],.salon .v2-card[data-rec=aroma120]{--ratio:1.5}
-.salon :is(.v2-card,.menu-photo,.menu-option-photo-grid,.v2-option-pics,.v2-gallery,.gallery-item,.service-card,.premium-hero-visual,.localized-access) img,.salon .en-hero>img{
+.salon .v2-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.salon .v2-cards .v2-card{display:flex;flex-direction:column;position:relative;min-width:0;overflow:visible;box-shadow:none;border:0;border-radius:0;background:none}
+.salon :is(.v2-card,.menu-photo,.v2-gallery,.gallery-item,.service-card,.premium-hero-visual,.localized-access) img,.salon .en-hero>img{
  display:block;width:100%;height:auto!important;aspect-ratio:auto!important;min-height:0!important;max-height:none!important;object-fit:contain!important;transform:none!important;filter:none!important;position:static;border-radius:6px
 }
-.salon :is(.menu-photo,.premium-hero-visual,.gallery-item,.service-card-img,.option-photo,.v2-option-pics figure){height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;align-self:start}
+.salon :is(.menu-photo,.premium-hero-visual,.gallery-item,.service-card-img){height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;align-self:start}
+/* A common frame with a separate focal point for each treatment. */
+.salon .course-photo{display:flex;gap:2px;aspect-ratio:4/3;overflow:hidden;border-radius:6px}
+.salon .course-photo>span{position:relative;flex:1;min-width:0;overflow:hidden}
+.salon .v2-card .course-photo img{position:absolute;max-width:none;width:auto;height:100%!important;border-radius:0;left:var(--x,50%);transform:translateX(calc(0% - var(--x,50%)))!important}
+.salon [data-rec=satisfaction90] .course-photo span:first-child{--x:90%}
+.salon [data-rec=satisfaction90] .course-photo span:last-child{--x:40%}
+.salon [data-rec=aromaFoot90] .course-photo span:first-child{--x:68%}
+.salon [data-rec=aromaFoot90] .course-photo span:last-child{--x:80%}
+.salon .v2-card:is([data-rec=body60],[data-rec=aroma60]) .course-photo img{width:100%;height:auto!important;left:0;top:var(--y,55%);transform:translateY(calc(0% - var(--y,55%)))!important}
+.salon [data-rec=body60]{--y:80%}
 .salon .v2-card-content{display:flex;flex-direction:column;flex:1;padding:12px 0 0;gap:3px}
 .salon .v2-card h3{font:400 21px/1.25 var(--display);letter-spacing:-.02em;color:var(--ink);margin:0}
 .salon .v2-card p{font:400 14px/1.4 var(--copy);color:#465f57;margin:0;flex:1;padding-bottom:8px}
 .salon .v2-card .v2-price-line{display:flex;align-items:center;flex-wrap:nowrap;justify-content:start;width:100%;gap:5px;background:var(--ink);color:white;min-height:46px;padding:6px 12px;border:0;border-radius:5px;margin:0;font:400 14px/1.2 var(--copy);letter-spacing:0}
-.salon .v2-card .v2-price-line::after{content:"";position:absolute;inset:0}
+.salon .v2-card .v2-price-line::after{content:"";position:absolute;inset:0;z-index:2}
 .salon .v2-card .v2-price-line:is(:hover,:focus-visible){background:#275c51;transform:none}
 .salon .v2-price-line span{color:white;background:none;font:inherit;white-space:nowrap;padding:0}
 .salon .v2-price-line strong{margin-left:auto;font:700 19px/1.2 var(--copy);color:white;white-space:nowrap}
@@ -100,15 +106,7 @@ body.salon{
  .salon :is(.hero-cta,.premium-hero-actions)>a{padding:8px 3px;font-size:13px;min-height:44px}
 }
 @media(max-width:880px){
- .salon .v2-cards,.salon .v2-gallery{display:grid;grid-template-columns:3fr 4fr;gap:14px 12px}
- .salon .v2-cards{display:flex;flex-wrap:wrap}
- .salon .v2-cards .v2-card{flex:none;width:calc((100% - 12px) * var(--share))}
- .salon .v2-card[data-rec=satisfaction90]{--share:.428571}
- .salon .v2-card[data-rec=aromaFoot90]{--share:.571429}
- .salon .v2-card[data-rec=aroma120]{--share:.6}
- .salon .v2-card[data-rec=aroma60]{--share:.4}
- .salon .v2-card[data-rec=body60]{--share:.443262}
- .salon .v2-card[data-rec=trial60]{--share:.556738}
+ .salon .v2-cards,.salon .v2-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
  .salon .v2-gallery{grid-template-columns:1.66fr 1fr}
  .salon .v2-recommended .v2-quickband{grid-auto-flow:row;grid-template-columns:1fr 1fr}
  .salon .v2-recommended .v2-quickband a[href*="quick_course"]:not(:has(+ a[href*="quick_course"])):first-child{grid-column:1/-1}
@@ -129,18 +127,30 @@ body.salon{
  .salon .v2-section-head{margin-bottom:10px}
  .salon .v2-section-head h2{font-size:19px}
  .salon .v2-section-head p{font-size:12px;margin:0}
- .salon .v2-card-content{padding-top:8px;gap:1px}
+ /* A common frame with a separate focal point for each treatment. */
+.salon .course-photo{display:flex;gap:2px;aspect-ratio:4/3;overflow:hidden;border-radius:6px}
+.salon .course-photo>span{position:relative;flex:1;min-width:0;overflow:hidden}
+.salon .v2-card .course-photo img{position:absolute;max-width:none;width:auto;height:100%!important;border-radius:0;left:var(--x,50%);transform:translateX(calc(0% - var(--x,50%)))!important}
+.salon [data-rec=satisfaction90] .course-photo span:first-child{--x:90%}
+.salon [data-rec=satisfaction90] .course-photo span:last-child{--x:40%}
+.salon [data-rec=aromaFoot90] .course-photo span:first-child{--x:68%}
+.salon [data-rec=aromaFoot90] .course-photo span:last-child{--x:80%}
+.salon .v2-card:is([data-rec=body60],[data-rec=aroma60]) .course-photo img{width:100%;height:auto!important;left:0;top:var(--y,55%);transform:translateY(calc(0% - var(--y,55%)))!important}
+.salon [data-rec=body60]{--y:80%}
+.salon .v2-card-content{padding-top:8px;gap:1px}
  .salon .v2-card h3{font-size:clamp(14px,4.3vw,18px)}
  .salon .v2-card p{font-size:12px;padding-bottom:7px}
  .salon .v2-card .v2-price-line{font-size:12px;min-height:44px;gap:4px;padding:6px 7px}
  .salon .v2-price-line strong{font-size:16px}
  .salon .v2-price-line i{font-size:15px}
- .salon .menu-photo{width:min(68%,250px);margin:0 auto 14px}
+ .salon .menu-photo{width:100%;margin:0 auto 14px}
  .salon .gallery-grid{display:grid;grid-template-columns:1fr 1fr}
  .salon .mobile-fixed-cta a{font-size:13px;padding:6px 3px}
 }
 @media(max-width:374px){
- .salon .site-logo .logo-tagline,.salon .v2-price-line i{display:none}
+ html[lang=ja] .salon .mobile-fixed-cta{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.85fr);gap:6px}
+ html[lang=ja] .salon .mobile-fixed-cta a{white-space:nowrap;letter-spacing:0}
+ .salon .site-logo .logo-tagline{display:none}
  .salon .v2-card .v2-price-line{padding-inline:4px;font-size:11px}
  .salon .v2-price-line strong{font-size:14px}
  .salon .v2-card p{font-size:11px}
@@ -155,9 +165,38 @@ body.salon{
 .salon :is(.en-hero-text,.premium-hero-copy) :is(.hero-cta,.premium-hero-actions){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:10px;align-items:stretch;margin:10px 0 0}
 .salon :is(.en-hero-text,.premium-hero-copy) :is(.hero-cta,.premium-hero-actions) a{display:flex;align-items:center;justify-content:center;background:transparent!important;color:var(--ink);min-width:0;width:100%;border:1px solid #9bb0a3;border-radius:5px;box-shadow:none;letter-spacing:0}
 .salon .en-hero-text h1{font-family:var(--display);font-weight:400;text-wrap:balance;letter-spacing:-.02em}
-.salon .v2-option-pics,.salon .menu-option-photo-grid{max-width:580px;margin:18px auto}
 .salon .v2-gallery,.salon .menu-section,.salon .v2-trust,.salon .v2-faq,.salon .v2-contact{scroll-margin-top:8px}
 .salon .menu-photo{overflow:visible}
+.salon .arrival-fee{font:400 14px/1.45 var(--copy);margin:14px 0 0;text-align:center;color:#674c30;text-wrap:balance}
+.salon .set-name,.salon .set-parts{display:block;line-height:1.45;text-wrap:pretty}
+.salon .set-name{font-size:16px;font-weight:700}
+.salon .set-parts{font-size:14px;font-weight:400;color:#486058;margin-top:3px}
+.salon #set .price-table tr[data-id] td:first-of-type{font-size:14px;font-weight:400}
+.salon .set-price{font-size:18px;font-weight:700;white-space:nowrap}
+.salon #gallery .gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;max-width:840px;margin:auto}
+.salon #gallery .gallery-item{align-self:stretch;margin:0}
+.salon #gallery .gallery-item:nth-child(-n+2) img{aspect-ratio:1.2!important;object-fit:cover!important;object-position:50% 46%!important}
+.salon #gallery .gallery-caption{font-size:14px;line-height:1.45;padding:10px}
+.salon .salon-preview .salon-menu{background:transparent;color:var(--ink);border:0;min-height:44px;margin:12px auto;text-decoration:underline;text-underline-offset:4px}
+.salon .recovery-action td{display:table-cell;grid-column:1/-1;text-align:center}
+.salon .recovery-action a{font-size:14px;letter-spacing:0;padding:10px;min-height:44px}
+.salon .footer-legal{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:880px){
+ .salon #head .menu-photo img{aspect-ratio:1.42!important;object-fit:cover!important;object-position:50% 46%!important}
+ .salon .en-hero>img{aspect-ratio:1.6!important;object-fit:cover!important;object-position:50% 94%!important}
+ .salon .menu-section{border:none;background:transparent;padding-inline:0}
+ .salon .menu-section .price-table{border-inline:0}
+ .salon .menu-content h2{font:400 22px/1.35 var(--display);letter-spacing:0}
+ .salon .set-price{margin-left:3px}
+ .salon .arrival-fee{font-size:13px}
+ .salon .v2-card h3{font-size:clamp(13px,4.15vw,19px)}
+ html[lang=en] .salon :is([aria-labelledby=arriving-now-title],#booking,#gallery,#access,#faq){padding-block:34px}
+ html[lang=en] .salon .section-header{margin-bottom:20px}
+ html[lang=en] .salon .section-header .section-title{font:400 26px/1.28 var(--display);letter-spacing:0}
+ html[lang=en] .salon :is(.steps-grid,.yoyaku-notice-grid){gap:12px}
+ html[lang=en] .salon :is(.mini-note,.step-card){padding:16px;line-height:1.55}
+ html[lang=en] .salon .mini-note strong{display:block;margin-bottom:4px}
+}
 .salon .v2-card .v2-price-line{position:static}
 .salon .v2-card .v2-price-line:focus-visible{outline:3px solid #ab7221;outline-offset:3px}
 .salon .v2-card .v2-price-line:focus-visible::after{border-radius:6px;outline:2px solid #ab7221;outline-offset:2px}
@@ -171,15 +210,12 @@ body.salon{
  html[lang=ko] body.salon.localized-home .premium-hero h1{font-size:clamp(17px,5.1vw,22px)!important;letter-spacing:0}
  .salon .premium-facts{display:flex;flex-wrap:wrap;gap:3px 9px}
  .salon .premium-facts li{padding:0;border:0;font-size:12px}
- .salon .salon-preview .salon-menu{background:none;color:var(--ink);border:1px solid #b6c6bb}
 }
 .salon #booking .hero-cta{display:flex;flex-wrap:wrap}
-.salon .menu-option-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .salon .v2-row-action .v2-button{min-height:44px;min-width:84px}
 .salon .salon-compare h3{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:640px){
  .salon .price-table tr[data-id]{grid-template-columns:minmax(0,1fr) 100px}
- .salon .menu-option-photo-grid figcaption{font-size:12px}
  .salon .salon-compare h3{font-size:15px}
  .salon #booking .hero-cta a{width:100%;min-width:0}
 }
@@ -194,4 +230,11 @@ body.salon{
 @media(max-width:640px){
  .salon .en-hero-text .hero-cta,.salon .premium-hero-copy .premium-hero-actions{display:none}
  .salon .premium-hero-copy .premium-alt-booking{margin-top:10px}
+}
+
+@media(max-width:640px){
+ .salon .gallery-grid .gallery-item:nth-child(3):last-child{grid-column:1/-1}
+ .salon .gallery-grid .gallery-item:nth-child(-n+2){align-self:stretch}
+ .salon .gallery-grid .gallery-item:nth-child(-n+2) img{aspect-ratio:4/5!important;object-fit:cover!important}
+ .salon .v2-jump a{min-height:44px}
 }
