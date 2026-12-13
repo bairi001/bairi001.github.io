@@ -52,10 +52,10 @@ expect("menu.html", "Hot stone added-time disclosure missing", /ホットスト�
 expect("menu.html", "Free foot bath timing disclosure missing", /足湯 約3〜5分・無料[\s\S]{0,180}?コース時間に含まれず/i);
 expect("menu.html", "Foot herbal cream option price mismatch", /和漢フットクリームへ変更 \+500円/i);
 
-expect("menu.html", "Set quick-book link mismatch", /course=trial60&amp;service=set&amp;origin=menu&amp;cta=course_quick[^>]*>おためし60分 4800円を予約/i);
-expect("menu.html", "Foot quick-book link mismatch", /course=foot45&amp;service=foot&amp;origin=menu&amp;cta=course_quick[^>]*>45分 3980円を予約/i);
-expect("menu.html", "Body quick-book link mismatch", /course=body60&amp;service=body&amp;origin=menu&amp;cta=course_quick[^>]*>60分 4500円を予約/i);
-expect("menu.html", "Aroma quick-book link mismatch", /course=aroma60&amp;service=aroma&amp;origin=menu&amp;cta=course_quick[^>]*>60分 5500円を予約/i);
+expect("menu.html", "Set quick-book link mismatch", /course=trial60&amp;service=set&amp;origin=menu&amp;cta=course_quick[^>]*>(?:<span class="salon-sr">)?おためし60分 4800円を予約/i);
+expect("menu.html", "Foot quick-book link mismatch", /course=foot45&amp;service=foot&amp;origin=menu&amp;cta=course_quick[^>]*>(?:<span class="salon-sr">)?45分 3980円を予約/i);
+expect("menu.html", "Body quick-book link mismatch", /course=body60&amp;service=body&amp;origin=menu&amp;cta=course_quick[^>]*>(?:<span class="salon-sr">)?60分 4500円を予約/i);
+expect("menu.html", "Aroma quick-book link mismatch", /course=aroma60&amp;service=aroma&amp;origin=menu&amp;cta=course_quick[^>]*>(?:<span class="salon-sr">)?60分 5500円を予約/i);
 
 expect("aroma-oil-kamata.html", "Aroma scent inclusion missing", /6種の香りから選べるアロマオイル/i);
 expect("aroma-oil-kamata.html", "Aroma herbal oil price mismatch", /漢方オイルへ変更[\s\S]{0,80}?\+500円/i);
@@ -204,7 +204,7 @@ for (const [group, ids] of Object.entries(menuGroups)) {
   });
 }
 expect("index.html", "Recovery 70 home price mismatch", /70分 5800円（税込）<\/span>[\s\S]{0,250}?course=recovery70/);
-expect("menu.html", "Recovery 70 quick-book price mismatch", /course=recovery70&amp;service=set&amp;origin=menu&amp;cta=course_quick[^>]*>お疲れケア70分 5800円を予約/);
+expect("menu.html", "Recovery 70 quick-book price mismatch", /course=recovery70&amp;service=set&amp;origin=menu&amp;cta=course_quick[^>]*>(?:<span class="salon-sr">)?お疲れケア70分 5800円を予約/);
 expect("en/index.html", "Recovery 70 home price mismatch", htmlPattern("Recovery Course — Body Care 30 + Foot 30 + Dry Head Care 10 (70 min)", "recovery70"));
 
 if (errors.length) {

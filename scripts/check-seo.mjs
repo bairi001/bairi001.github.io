@@ -191,7 +191,7 @@ const spaceWordingLocks = {
   "index.html": ["個室仕様の施術スペース"],
   "shop.html": ["個室仕様の施術スペース", "三方を壁で仕切った個室仕様の施術スペースです。入口はカーテンになっています。"],
   "faq.html": ["個室ですか？", "三方を壁で仕切った個室仕様の施術スペースです。入口はカーテンになっています。"],
-  "en/index.html": ["Private treatment spaces"],
+  "en/index.html": ["Semi-private treatment spaces"],
   "zh/index.html": ["独立护理空间", "三面由隔断墙分隔，入口使用帘子"],
   "ko/index.html": ["독립형 관리 공간", "세 면은 벽으로 구분되어 있고 입구는 커튼으로 되어 있습니다."]
 };
@@ -273,23 +273,23 @@ for (const [file, html] of Object.entries(indexableHtml)) {
 if (sitemapUrls.length !== 22) fail("sitemap.xml", `expected 22 indexable URLs after Japanese money-page expansion, found ${sitemapUrls.length}`);
 
 const expectedLastmod = {
-  "https://shinyuuan.jp/": "2026-12-12",
-  "https://shinyuuan.jp/menu.html": "2026-12-12",
-  "https://shinyuuan.jp/en/menu.html": "2026-12-12",
-  "https://shinyuuan.jp/zh/menu.html": "2026-12-12",
-  "https://shinyuuan.jp/ko/menu.html": "2026-12-12",
+  "https://shinyuuan.jp/": "2026-12-13",
+  "https://shinyuuan.jp/menu.html": "2026-12-13",
+  "https://shinyuuan.jp/en/menu.html": "2026-12-13",
+  "https://shinyuuan.jp/zh/menu.html": "2026-12-13",
+  "https://shinyuuan.jp/ko/menu.html": "2026-12-13",
   "https://shinyuuan.jp/ashitsubo-fukurahagi.html": "2026-10-07",
   "https://shinyuuan.jp/bodycare-kamata.html": "2026-10-07",
   "https://shinyuuan.jp/aroma-oil-kamata.html": "2026-10-07",
   "https://shinyuuan.jp/kamata-late-night.html": "2026-10-07",
   "https://shinyuuan.jp/shop.html": "2026-10-06",
   "https://shinyuuan.jp/faq.html": "2026-10-07",
-  "https://shinyuuan.jp/en/": "2026-12-12",
-  "https://shinyuuan.jp/zh/": "2026-12-12",
-  "https://shinyuuan.jp/ko/": "2026-12-12",
-  "https://shinyuuan.jp/en/late-night-massage-kamata.html": "2026-10-07",
-  "https://shinyuuan.jp/en/haneda-kamata-massage.html": "2026-12-12",
-  "https://shinyuuan.jp/en/foot-massage-kamata.html": "2026-10-07",
+  "https://shinyuuan.jp/en/": "2026-12-13",
+  "https://shinyuuan.jp/zh/": "2026-12-13",
+  "https://shinyuuan.jp/ko/": "2026-12-13",
+  "https://shinyuuan.jp/en/late-night-massage-kamata.html": "2026-12-13",
+  "https://shinyuuan.jp/en/haneda-kamata-massage.html": "2026-12-13",
+  "https://shinyuuan.jp/en/foot-massage-kamata.html": "2026-12-13",
   "https://shinyuuan.jp/headspa-kamata.html": "2026-10-07"
 };
 for (const [url, expectedDate] of Object.entries(expectedLastmod)) {
