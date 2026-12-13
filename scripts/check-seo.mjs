@@ -161,7 +161,7 @@ if (indexableHtml["en/late-night-massage-kamata.html"]?.includes("Final availabi
 
 const menu = indexableHtml["menu.html"];
 if ((menu.match(/HotPepperでこのメニューを見る/g) || []).length !== 0) fail("menu.html", "repeated per-menu HotPepper CTA has returned");
-for (const image of ["premium-seitai.webp", "menu-aroma-back.webp", "head-scalp-care.webp", "leg-option-care-new.webp", "decollete-care-new.webp"]) {
+for (const image of ["premium-seitai.webp", "menu-aroma-back.webp", "head-scalp-care.webp", "body-shoulder-press.webp", "aroma-leg-care-new.webp", "menu-foot-close.webp", "foot-pressure.webp"]) {
   if (!menu.includes(image)) fail("menu.html", `new treatment image is not statically referenced: ${image}`);
 }
 
