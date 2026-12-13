@@ -38,7 +38,7 @@ function validParts(text,lang,id,card=false) {
     let name=componentNames[lang][service];
     if(card && lang==="ja" && service==="oil")name="アロマ";
     if(card && lang==="ko" && service==="oil")name="아로마";
-    if(card && lang==="en" && service==="body")name="body care";
+    if(card && lang==="en" && service==="oil")name="oil";
     return parts[index]===name.replace(/\s/g,"")+minutes;
   });
 }
@@ -81,9 +81,9 @@ for(const lang of ["ja","en","zh","ko"]){
  assert(new Set(cardPhotos).size===4&&cardPhotos.every(p=>p?.endsWith(".webp")),file+" distinct recommendation WebP paths");
  // Approved crops: distinguish trial foot work from body care, and standard oil from paid extras.
  const approvedPhotos={
-  satisfaction90:"premium-foot.webp", aromaFoot90:"menu-aroma-back.webp",
+  satisfaction90:"course-body-press.webp", aromaFoot90:"course-foot-room.webp",
   body60:"premium-seitai.webp", trial60:"menu-foot-close.webp",
-  aroma120:"aroma-leg-care-new.webp", aroma60:"neck-oil-care.webp"
+  aroma120:"course-oil-back.webp", aroma60:"neck-oil-care.webp"
  };
  expected.forEach((id,i)=>assert(cardPhotos[i]==="/assets/img/"+approvedPhotos[id],file+" wrong recommendation photo for "+id));
  for(const [,id,card] of cards){
@@ -115,7 +115,7 @@ assert(combinationsChecked===28,"7 combination courses per language");
 console.log("28 combination rows checked, 28 same-total counterexamples rejected in memory.");
 assert(total===68,"four-language course count");
 const en=await read("en/menu.html"),ja=await read("menu.html");
-assert(en.includes("Aroma Oil 120 min")&&en.includes("Aroma Oil 60 min")&&en.includes('<span class="v2-nowrap">Closed Jan 1</span>'),"EN headings and closure");
+assert(en.includes("<h3>Extended Aroma Oil</h3>")&&en.includes("<h3>Aroma Oil</h3>")&&en.includes('<span class="v2-nowrap">Closed Jan 1</span>'),"EN headings and closure");
 assert(en.includes('class="v2-button v2-outline v2-desktop-wa"'),"EN redundant mobile WhatsApp class");
 assert(ja.includes("全17コース")&&ja.includes('data-shown="件表示"'),"JA filter count wording");
 const booking=await read("booking.html");
@@ -147,3 +147,28 @@ for(const file of pages){
 }
 assert(sharedScripts.size===3,"expected 3 shared JS assets updated for Menu V2");
 console.log("Menu V2 consistency PASS: "+total+" visible courses, "+links+" attributed booking links, "+images+" existing local image references, "+pages.length+" site HTML files checked, 22 sitemap URLs.");
+
+// Menus are reachable from every locale's landing page and from the English guides.
+for (const lang of ["ja", "en", "zh", "ko"]) {
+  const route = routes[lang], prefix = route.slice(0, -"menu.html".length);
+  const home = await read(prefix.slice(1) + "index.html"), menu = await read(route.slice(1));
+  for (const page of [home, menu]) {
+    assert(!/href="(?:\/(?:en|zh|ko)\/)?#menu"/.test(page), lang+" stale menu anchor");
+    for (const nav of ["main-nav", "mobile-nav"]) {
+      const block = page.split('class="'+nav+'"')[1]?.split(/<\/(?:nav|div)>/)[0];
+      assert(block?.includes('href="'+route+'"'), lang+" "+nav+" menu link");
+    }
+    const photos = [...page.matchAll(/<img[^>]*src="[^"]*\/img\/([^"]+)"/g)].map(m=>m[1]);
+    assert(photos.length===new Set(photos).size,lang+" repeated photo");
+    assert(page.includes("/assets/salon.css?"),lang+" missing shared layout");
+  }
+  assert(home.split('class="salon-preview"')[0].includes('class="salon-menu" href="'+route+'"'),lang+" hero link");
+  const deck = page => page.match(/<div class="v2-cards">[\s\S]*?<\/article><\/div>/)?.[0];
+  assert(deck(home) && deck(home) === deck(menu).replaceAll("origin=menu","origin="+(lang==="ja"?"home":lang+"-home")).replaceAll('loading="eager"','loading="lazy"'),lang+" home recommendations differ from menu");
+  if (lang!=="ja") assert(menu.includes('href="'+prefix+'#access"') && home.includes('id="access"') && !menu.includes('href="/shop.html"'),lang+" directions change locale");
+  assert(menu.split("privacy.html?lang=").length===2,lang+" duplicate privacy");
+}
+for (const path of ["en/foot-massage-kamata.html","en/haneda-kamata-massage.html","en/late-night-massage-kamata.html"]) {
+  const html=await read(path);
+  assert(!html.includes("/en/#menu") && html.includes('href="/en/menu.html"'),path+" English menu link");
+}

@@ -1,0 +1,197 @@
+/* Shared home and menu design. Latin subsets, licenses in /assets/fonts. */
+@font-face{font-family:SalonSerif;src:url(fonts/Lora_400Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:SalonSans;src:url(fonts/DMSans_400Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:SalonSans;src:url(fonts/DMSans_700Bold.woff) format("woff");font-weight:700;font-display:swap}
+body.salon{
+ --ink:#153d37;--paper:#fbf9f4;--hair:#dedbd1;--bg:var(--paper);--heading:var(--ink);--header-h:68px;
+ --display:SalonSerif,"Shippori Mincho","Noto Serif SC","Noto Serif KR","Yu Mincho",serif;
+ --copy:SalonSans,"Noto Sans JP","Hiragino Kaku Gothic ProN","Microsoft YaHei",sans-serif;
+ --v2-dark:var(--ink);--v2-ink:var(--ink);--v2-line:var(--hair);
+ color:var(--ink);background:var(--paper);font-family:var(--copy);padding-top:var(--header-h)
+}
+.salon::before,.salon .site-header::before,.salon .site-header::after,.salon .en-hero-text::before,.salon .premium-hero::before,.salon .premium-hero-seal{display:none}
+.salon .site-header{height:var(--header-h);background:var(--paper)!important;border-bottom:1px solid var(--hair);box-shadow:none;overflow:visible}
+.salon .header-inner{display:flex;align-items:center;height:100%;gap:14px;max-width:1180px;margin:auto;padding:0 20px}
+.salon .site-logo{display:flex;align-items:center;gap:8px;margin-right:auto;white-space:nowrap}
+.salon .seal{width:30px;height:34px;color:#a27537}
+.salon .site-logo .logo-mark{font:700 21px/1.2 var(--display);color:var(--ink);letter-spacing:.08em}
+.salon .site-logo .logo-divider{display:none}
+.salon .site-logo .logo-tagline{display:block;font:400 11px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;border-left:1px solid #c5bbab;padding-left:9px;color:var(--ink)}
+.salon .main-nav{gap:16px}
+.salon .main-nav a{font-size:14px}
+.salon-language{position:relative;flex:none}
+.salon-language summary{cursor:pointer;list-style:none;display:flex;gap:7px;align-items:center;min-height:44px;font:400 14px/1 var(--copy)}
+.salon-language summary::-webkit-details-marker{display:none}
+.salon-language summary::after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0;margin:-4px 3px 0 0}
+.salon .salon-language nav{position:absolute;inset:100% 0 auto auto;display:grid;grid-template-columns:1fr;width:150px;padding:6px;gap:2px;z-index:10;margin:0!important;background:white;border:1px solid var(--hair);box-shadow:0 10px 25px #183d371c;border-radius:8px}
+.salon .salon-language nav a{display:grid;place-items:center;min-height:44px;padding:4px;font:400 15px/1.4 var(--copy);margin:0;border:0;border-radius:4px;color:var(--ink);background:transparent}
+.salon .salon-language nav a:is(:hover,[aria-current]){background:var(--ink);color:white}
+.salon .hamburger{background:transparent!important;border:none;border-radius:0;box-shadow:none;width:36px;height:44px}
+.salon .mobile-lang-pill{height:36px;min-height:36px;padding:0 12px;font-size:13px;background:var(--ink);box-shadow:none}
+.salon :is(.v2-menu-main,.salon-preview){padding:24px 0 36px}
+.salon :is(.v2-menu-main,.salon-preview)>.container{width:100%;padding:0 20px;max-width:1150px;margin:auto}
+.salon .v2-intro{text-align:center;padding:0 0 22px}
+.salon .v2-intro h1,.salon .v2-intro .section-title{font:400 clamp(30px,4vw,46px)/1.2 var(--display);color:var(--ink);margin:0 0 7px;padding:0;letter-spacing:0}
+.salon .v2-intro h1::after{display:none}
+.salon .v2-intro p{font:400 14px/1.55 var(--copy);color:#455e56;margin:0}
+.salon .v2-section-head{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:baseline;gap:2px 5px;margin:0 0 12px}
+.salon .v2-section-head h2{font:400 27px/1.25 var(--display);color:var(--ink);letter-spacing:-.02em;margin:0}
+.salon .v2-section-head p{font:400 14px/1.4 var(--copy);color:#476059;margin:0}
+.salon .v2-cards{display:flex;gap:18px;align-items:stretch}
+.salon .v2-cards .v2-card{display:flex;flex-direction:column;position:relative;flex:var(--ratio) 1 0;min-width:0;overflow:visible;box-shadow:none;border:0;border-radius:0;background:none}
+.salon .v2-card[data-rec=satisfaction90],.salon .v2-card[data-rec=aroma60]{--ratio:1}
+.salon .v2-card[data-rec=aromaFoot90]{--ratio:1.333333}
+.salon .v2-card[data-rec=body60]{--ratio:1.194286}
+.salon .v2-card[data-rec=trial60],.salon .v2-card[data-rec=aroma120]{--ratio:1.5}
+.salon :is(.v2-card,.menu-photo,.menu-option-photo-grid,.v2-option-pics,.v2-gallery,.gallery-item,.service-card,.premium-hero-visual,.localized-access) img,.salon .en-hero>img{
+ display:block;width:100%;height:auto!important;aspect-ratio:auto!important;min-height:0!important;max-height:none!important;object-fit:contain!important;transform:none!important;filter:none!important;position:static;border-radius:6px
+}
+.salon :is(.menu-photo,.premium-hero-visual,.gallery-item,.service-card-img,.option-photo,.v2-option-pics figure){height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;align-self:start}
+.salon .v2-card-content{display:flex;flex-direction:column;flex:1;padding:12px 0 0;gap:3px}
+.salon .v2-card h3{font:400 21px/1.25 var(--display);letter-spacing:-.02em;color:var(--ink);margin:0}
+.salon .v2-card p{font:400 14px/1.4 var(--copy);color:#465f57;margin:0;flex:1;padding-bottom:8px}
+.salon .v2-card .v2-price-line{display:flex;align-items:center;flex-wrap:nowrap;justify-content:start;width:100%;gap:5px;background:var(--ink);color:white;min-height:46px;padding:6px 12px;border:0;border-radius:5px;margin:0;font:400 14px/1.2 var(--copy);letter-spacing:0}
+.salon .v2-card .v2-price-line::after{content:"";position:absolute;inset:0}
+.salon .v2-card .v2-price-line:is(:hover,:focus-visible){background:#275c51;transform:none}
+.salon .v2-price-line span{color:white;background:none;font:inherit;white-space:nowrap;padding:0}
+.salon .v2-price-line strong{margin-left:auto;font:700 19px/1.2 var(--copy);color:white;white-space:nowrap}
+.salon .v2-price-line i{color:#f1d6a1;font:400 18px/1 var(--copy)}
+.salon-sr{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+.salon .v2-recommended .v2-quickband{margin:20px 0 0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.salon .v2-quickband a[href*="guests=2"]{order:-1}
+.salon .v2-outline,.salon .v2-jump a{border-color:#bac7bc;color:var(--ink);background:transparent;border-radius:5px}
+.salon .v2-outline:hover,.salon .v2-jump a:hover{color:white;background:var(--ink)}
+.salon .salon-rooms,.salon .salon-range{text-align:center;display:block;font-size:14px;line-height:1.4;padding:14px 0}
+.salon .salon-rooms{text-decoration:underline;text-underline-offset:4px}
+.salon .v2-all{margin:0}
+.salon #set .menu-content{grid-column:1/-1;width:100%}
+.salon .menu-section{align-items:start}
+.salon .price-table tr[data-id] td:first-of-type{font:700 16px/1.35 var(--copy);color:var(--ink)}
+.salon .v2-gallery,.salon .gallery-grid{display:flex;gap:12px;align-items:start}
+.salon .gallery-item,.salon .v2-gallery figure{min-width:0;flex:1 1 0}
+.salon .v2-gallery figure:nth-child(odd){flex-grow:1.33333}
+.salon .v2-gallery figure:nth-child(2){flex-grow:.80028}
+.salon .v2-gallery figure:nth-child(4){flex-grow:.75}
+.salon :is(.en-hero,.premium-hero){margin:0 auto!important;max-width:1150px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;min-height:0;padding:30px 20px;background:none}
+.salon :is(.en-hero-text,.premium-hero-copy){padding:0;overflow:visible;background:none;min-width:0}
+.salon .premium-hero-visual{align-self:center}
+.salon .salon-menu{display:flex;justify-content:center;align-items:center;gap:16px;margin:18px auto 0;background:var(--ink);color:white;border-radius:5px;font:700 16px/1.4 var(--copy);min-height:50px;padding:10px;max-width:530px}
+.salon .salon-menu:hover{background:#285b50}
+.salon .salon-preview .salon-menu{margin-bottom:20px}
+.salon .salon-compare{border-block:1px solid var(--hair);margin:16px auto;max-width:900px}
+.salon .salon-compare summary{padding:14px;cursor:pointer;text-align:center}
+.salon .salon-compare[open]{padding-bottom:14px}
+.salon .salon-preview .section-lead{margin:12px auto;font-size:14px;text-align:center}
+.salon .mobile-fixed-cta{background:var(--paper)!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid var(--hair);border-radius:0;bottom:0;left:0;right:0;width:100%;box-shadow:none;transform:none}
+.salon .mobile-fixed-cta a{min-height:44px;background:transparent!important;color:var(--ink)!important;border:1px solid #a8bbae;border-radius:5px;font:700 14px/1.3 var(--copy)}
+.salon .mobile-fixed-cta a:first-child{color:white!important;background:var(--ink)!important}
+@media(max-width:1000px){
+ .salon .main-nav{display:none}
+ .salon .hamburger{display:flex}
+ .salon .header-inner{gap:10px;padding:0 14px}
+ .salon :is(.en-hero,.premium-hero){display:flex;flex-direction:column;gap:16px;padding:0 18px 18px;max-width:620px}
+ .salon :is(.en-hero-text,.premium-hero-copy){order:2;width:100%}
+ .salon .premium-hero-visual,.salon .en-hero>img{order:1;width:100%;max-width:435px;margin:0 auto}
+ .salon .premium-hero-visual::after{display:none}
+ .salon .en-hero-text h1,.salon .premium-hero-copy h1{font-size:clamp(23px,6vw,32px)!important;margin:0 0 8px;line-height:1.35}
+ .salon .premium-hero-copy :is(.premium-kicker,.premium-brand-calligraphy,.premium-hero-lead),.salon .en-hero-text .hc-en{display:none}
+ .salon .premium-hero-copy :is(.localized-note,.premium-facts),.salon .en-hero-text p{font:400 14px/1.5 var(--copy);margin:6px 0}
+ .salon :is(.hero-cta,.premium-hero-actions){margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;text-align:center}
+ .salon :is(.hero-cta,.premium-hero-actions)>a{padding:8px 3px;font-size:13px;min-height:44px}
+}
+@media(max-width:880px){
+ .salon .v2-cards,.salon .v2-gallery{display:grid;grid-template-columns:3fr 4fr;gap:14px 12px}
+ .salon .v2-cards{display:flex;flex-wrap:wrap}
+ .salon .v2-cards .v2-card{flex:none;width:calc((100% - 12px) * var(--share))}
+ .salon .v2-card[data-rec=satisfaction90]{--share:.428571}
+ .salon .v2-card[data-rec=aromaFoot90]{--share:.571429}
+ .salon .v2-card[data-rec=aroma120]{--share:.6}
+ .salon .v2-card[data-rec=aroma60]{--share:.4}
+ .salon .v2-card[data-rec=body60]{--share:.443262}
+ .salon .v2-card[data-rec=trial60]{--share:.556738}
+ .salon .v2-gallery{grid-template-columns:1.66fr 1fr}
+ .salon .v2-recommended .v2-quickband{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+ .salon .v2-recommended .v2-quickband a[href*="quick_course"]:not(:has(+ a[href*="quick_course"])):first-child{grid-column:1/-1}
+ .salon .v2-jump{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:640px){
+ body.salon{--header-h:62px}
+ .salon .site-logo .logo-mark{font-size:18px}
+ .salon .site-logo .logo-tagline{font-size:10px}
+ .salon .header-inner{gap:8px}
+ .salon .salon-language summary{font-size:13px}
+ .salon .mobile-lang-pill~.salon-language{margin-left:0}
+ .salon .site-logo:has(~.mobile-lang-pill) .logo-tagline{display:none}
+ .salon :is(.v2-menu-main,.salon-preview)>.container{padding:0 18px}
+ .salon :is(.v2-menu-main,.salon-preview){padding-top:14px}
+ .salon .v2-intro{padding-bottom:14px}
+ .salon .v2-intro p{font-size:13px}
+ .salon .v2-section-head{margin-bottom:10px}
+ .salon .v2-section-head h2{font-size:19px}
+ .salon .v2-section-head p{font-size:12px;margin:0}
+ .salon .v2-card-content{padding-top:8px;gap:1px}
+ .salon .v2-card h3{font-size:clamp(14px,4.3vw,18px)}
+ .salon .v2-card p{font-size:12px;padding-bottom:7px}
+ .salon .v2-card .v2-price-line{font-size:12px;min-height:44px;gap:4px;padding:6px 7px}
+ .salon .v2-price-line strong{font-size:16px}
+ .salon .v2-price-line i{font-size:15px}
+ .salon .menu-photo{width:min(68%,250px);margin:0 auto 14px}
+ .salon .gallery-grid{display:grid;grid-template-columns:1fr 1fr}
+ .salon .mobile-fixed-cta a{font-size:13px;padding:6px 3px}
+}
+@media(max-width:374px){
+ .salon .site-logo .logo-tagline,.salon .v2-price-line i{display:none}
+ .salon .v2-card .v2-price-line{padding-inline:4px;font-size:11px}
+ .salon .v2-price-line strong{font-size:14px}
+ .salon .v2-card p{font-size:11px}
+ .salon .v2-section-head p{font-size:11px}
+ .salon .v2-intro p{font-size:12px}
+ .salon .site-logo{gap:5px}
+ .salon .mobile-lang-pill{padding:0 8px}
+}
+.salon .salon-language summary img{filter:brightness(.22)}
+.salon .v2-menu-main,.salon .salon-preview{background:var(--paper)}
+.salon :is(.en-hero-text,.premium-hero-copy) .salon-menu{width:100%;max-width:none}
+.salon :is(.en-hero-text,.premium-hero-copy) :is(.hero-cta,.premium-hero-actions){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:10px;align-items:stretch;margin:10px 0 0}
+.salon :is(.en-hero-text,.premium-hero-copy) :is(.hero-cta,.premium-hero-actions) a{display:flex;align-items:center;justify-content:center;background:transparent!important;color:var(--ink);min-width:0;width:100%;border:1px solid #9bb0a3;border-radius:5px;box-shadow:none;letter-spacing:0}
+.salon .en-hero-text h1{font-family:var(--display);font-weight:400;text-wrap:balance;letter-spacing:-.02em}
+.salon .v2-option-pics,.salon .menu-option-photo-grid{max-width:580px;margin:18px auto}
+.salon .v2-gallery,.salon .menu-section,.salon .v2-trust,.salon .v2-faq,.salon .v2-contact{scroll-margin-top:8px}
+.salon .menu-photo{overflow:visible}
+.salon .v2-card .v2-price-line{position:static}
+.salon .v2-card .v2-price-line:focus-visible{outline:3px solid #ab7221;outline-offset:3px}
+.salon .v2-card .v2-price-line:focus-visible::after{border-radius:6px;outline:2px solid #ab7221;outline-offset:2px}
+@media(min-width:1001px){
+ html body.salon.localized-home .premium-hero h1{font-size:clamp(26px,2.3vw,34px)!important;line-height:1.5;letter-spacing:0}
+ .salon .premium-hero-copy .premium-hero-lead{font-size:16px;line-height:1.7}
+}
+@media(max-width:640px){
+ .salon .header-inner{padding:0 14px 0 18px!important}
+ html body.salon.japanese-home .premium-hero h1{font-size:clamp(21px,6.3vw,26px)!important;letter-spacing:0}
+ html[lang=ko] body.salon.localized-home .premium-hero h1{font-size:clamp(17px,5.1vw,22px)!important;letter-spacing:0}
+ .salon .premium-facts{display:flex;flex-wrap:wrap;gap:3px 9px}
+ .salon .premium-facts li{padding:0;border:0;font-size:12px}
+ .salon .salon-preview .salon-menu{background:none;color:var(--ink);border:1px solid #b6c6bb}
+}
+.salon #booking .hero-cta{display:flex;flex-wrap:wrap}
+.salon .menu-option-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.salon .v2-row-action .v2-button{min-height:44px;min-width:84px}
+.salon .salon-compare h3{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:640px){
+ .salon .price-table tr[data-id]{grid-template-columns:minmax(0,1fr) 100px}
+ .salon .menu-option-photo-grid figcaption{font-size:12px}
+ .salon .salon-compare h3{font-size:15px}
+ .salon #booking .hero-cta a{width:100%;min-width:0}
+}
+@media(max-width:355px){
+ .salon .header-inner{gap:5px;padding-inline:10px!important}
+ .salon .site-logo{flex:none}
+ .salon .salon-language summary{gap:4px}
+ .salon .mobile-lang-pill{min-width:0}
+}
+.salon :is(.en-hero-text,.premium-hero-copy) :is(.hero-cta,.premium-hero-actions) a.btn-primary{color:var(--ink)!important;text-shadow:none}
+/* The mobile dock already provides these exact booking channels. */
+@media(max-width:640px){
+ .salon .en-hero-text .hero-cta,.salon .premium-hero-copy .premium-hero-actions{display:none}
+ .salon .premium-hero-copy .premium-alt-booking{margin-top:10px}
+}

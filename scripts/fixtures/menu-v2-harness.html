@@ -29,7 +29,12 @@
     }
     q('[data-filter="60"]').click();q("[data-reset-filter]").click();
     assert([...d.querySelectorAll("tr[data-id]")].every(e=>!e.hidden),lang+" reset");
-    for(const img of d.querySelectorAll(".v2-card img")){img.loading="eager";await img.decode();assert(img.naturalWidth>0,"photo decode");}
+    for(const img of d.querySelectorAll(".v2-card img")){img.loading="eager";await img.decode();assert(img.naturalWidth>0,"photo decode");
+     const box=img.getBoundingClientRect();
+     assert(box.width>0 && Math.abs(box.height-box.width*img.naturalHeight/img.naturalWidth)<1,lang+" uncropped card "+img.alt);
+    }
+    const cards=[...d.querySelectorAll(".v2-card")];
+    assert(cards.length===4 && cards.every(card=>new URL(card.querySelector("a.v2-price-line").href).searchParams.get("course")===card.dataset.rec),lang+" card booking targets");
     results.push(lang+" "+width+" menu PASS");
    }finally{f.remove();}
   }
