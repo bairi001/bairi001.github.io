@@ -22,7 +22,7 @@
     assert(d.querySelectorAll("tr[data-id]").length===17,"17 rows "+lang);
     assert(w.getComputedStyle(q(".v2-jump")).gridTemplateColumns.split(" ").length===3,"3 columns "+lang);
     assert(w.getComputedStyle(q(".option-grid")).gridTemplateColumns.split(" ").length===2,"2 option columns "+lang);
-    if(lang==="en"){assert(w.getComputedStyle(q(".v2-desktop-wa")).display==="none","mobile duplicate WhatsApp");assert(w.getComputedStyle(q(".v2-nowrap")).whiteSpace==="nowrap","Closed Jan 1");}
+    if(lang==="en"){assert(w.getComputedStyle(q(".v2-desktop-wa")).display==="none","mobile duplicate WhatsApp");assert(w.getComputedStyle(q(".v2-nowrap")).whiteSpace==="nowrap","Booking confirmation fits on one line");}
     for(const [value,count] of [["30-45",4],["60",5],["70-90",6],["120",2],["all",17]]){
      q('[data-filter="'+value+'"]').click();
      assert([...d.querySelectorAll("tr[data-id]")].filter(e=>!e.hidden).length===count,lang+" filter "+value);
@@ -50,7 +50,7 @@
     const courses=[...q("#course").options].filter(o=>o.value);
     assert(courses.length===17,"17 booking options "+lang);
     for(const o of courses){q("#course").value=o.value;q("#course").dispatchEvent(new w.Event("change",{bubbles:true}));assert(!q("#selectedCourseSummary").hidden&&q("#selectedCourseName").textContent.length>0,"course summary "+lang+" "+o.value);}
-    const next=new Date(Date.now()+172800000).toISOString().slice(0,10);q("#date").value=next;q("#date").dispatchEvent(new w.Event("change",{bubbles:true}));
+    const next=new Date(Date.now()+604800000).toISOString().slice(0,10);q("#date").value=next;q("#date").dispatchEvent(new w.Event("change",{bubbles:true}));
     assert([...q("#time").options].some(o=>o.value==="1500|01:00 (next day)"),"25:00 "+lang);
     assert(d.documentElement.scrollWidth<=w.innerWidth+2,"booking width "+lang);
     results.push(lang+" booking PASS");

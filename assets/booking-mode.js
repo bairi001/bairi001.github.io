@@ -19,36 +19,36 @@
   Object.assign(I18N.en, {
     formLead: "Choose any course and preferred time, then send your request on this website or via WhatsApp. We will check availability and reply to confirm your appointment.",
     channelTitle: "Choose how to send your booking request",
-    hoursHint: "Hours: 11:00 AM–2:00 AM (closed January 1). Latest requested start time: 1:00 AM the next day (25:00) for all courses. Your booking is confirmed only after our reply. A late-night fee of ¥800 per person applies only if you arrive at or after 11:00 PM. All times are JST.",
+    hoursHint: "Hours: 11:00 AM–2:00 AM. Latest requested start time: 1:00 AM the next day (25:00) for all courses. Your booking is confirmed only after our reply. A late-night fee of ¥800 per person applies only if you arrive at or after 11:00 PM. All times are JST.",
     trustHours: "Hours",
-    trustHoursSub: "11:00 AM–2:00 AM · Closed January 1",
+    trustHoursSub: "11:00 AM–2:00 AM",
     trustSpace: "Semi-private treatment spaces",
     trustSpaceSub: "Three walls with a curtain entrance"
   });
   Object.assign(I18N.zh, {
     formLead: "可自由选择全部套餐和希望时间，再通过本网页或WhatsApp发送预约申请。收到店铺回复后，预约才正式成立。",
     channelTitle: "选择预约申请的发送方式",
-    hoursHint: "营业时间11:00～次日2:00（1月1日休息）。所有套餐统一可申请最晚至次日01:00（25:00）开始，是否能接待以店铺回复确认为准。仅在实际23:00或之后到店时每位加收800日元深夜费用。所有时间均为日本标准时间（JST）。",
+    hoursHint: "营业时间11:00～次日2:00。所有套餐统一可申请最晚至次日01:00（25:00）开始，是否能接待以店铺回复确认为准。仅在实际23:00或之后到店时每位加收800日元深夜费用。所有时间均为日本标准时间（JST）。",
     trustHours: "营业时间",
-    trustHoursSub: "11:00－次日2:00 · 1月1日休息",
+    trustHoursSub: "11:00－次日2:00",
     trustSpace: "半独立护理空间",
     trustSpaceSub: "三面隔断墙，入口使用帘子"
   });
   Object.assign(I18N.ja, {
     formLead: "すべてのコースから自由に選び、ご希望日時を入力して、ウェブまたはWhatsAppから予約リクエストを送信できます。空き状況を確認後、当店からの返信をもって予約確定となります。",
     channelTitle: "予約リクエストの送信方法を選ぶ",
-    hoursHint: "営業時間11:00〜翌2:00（1月1日休み）。全コースの最終希望開始時刻は翌1:00（25:00）です。予約確定は当店からの返信後となります。23:00以降に実際にご来店の場合のみ深夜料金800円／人。すべて日本標準時（JST）です。",
+    hoursHint: "営業時間11:00〜翌2:00。全コースの最終希望開始時刻は翌1:00（25:00）です。予約確定は当店からの返信後となります。23:00以降に実際にご来店の場合のみ深夜料金800円／人。すべて日本標準時（JST）です。",
     trustHours: "営業時間",
-    trustHoursSub: "11:00〜翌2:00 · 1月1日休み",
+    trustHoursSub: "11:00〜翌2:00",
     trustSpace: "半個室の施術スペース",
     trustSpaceSub: "三方を壁で仕切り、入口はカーテンです。"
   });
   Object.assign(I18N.ko, {
     formLead: "모든 코스에서 자유롭게 선택하고 희망 시간을 입력한 뒤 웹페이지 또는 WhatsApp으로 예약 신청을 보낼 수 있습니다. 매장의 답변을 받은 뒤 예약이 확정됩니다.",
     channelTitle: "예약 신청을 보낼 방법을 선택하세요",
-    hoursHint: "영업시간은 11:00~다음 날 2:00이며 1월 1일은 휴무입니다. 모든 코스의 마지막 희망 시작 시간은 다음 날 오전 1시(25:00)입니다. 예약은 매장의 답변 후 확정됩니다. 실제 23시 이후 도착 시에만 1인당 심야 요금 800엔이 추가됩니다. 모든 시간은 일본 표준시(JST)입니다.",
+    hoursHint: "영업시간은 11:00~다음 날 2:00입니다. 모든 코스의 마지막 희망 시작 시간은 다음 날 오전 1시(25:00)입니다. 예약은 매장의 답변 후 확정됩니다. 실제 23시 이후 도착 시에만 1인당 심야 요금 800엔이 추가됩니다. 모든 시간은 일본 표준시(JST)입니다.",
     trustHours: "영업시간",
-    trustHoursSub: "11:00~다음 날 2:00 · 1월 1일 휴무",
+    trustHoursSub: "11:00~다음 날 2:00",
     trustSpace: "반개방형 관리 공간",
     trustSpaceSub: "세 면이 벽으로 구분되어 있고 입구는 커튼입니다."
   });
@@ -80,7 +80,7 @@
     };
   };
   const roundUp = (value, step) => Math.ceil(value / step) * step;
-  // All courses share the same final requested start at 25:00 JST.
+  // On regular days the latest requested start is 25:00 JST.
   // Date-bound 00:00/00:30/01:00 options keep the backend's valid HH:MM format.
   const currentDayEarlyTimes = () => [
     { minutes: 0, label: "00:00" },
@@ -101,7 +101,7 @@
     );
     return times;
   };
-  const availableTimesFor = dateValue => {
+  const regularTimesFor = dateValue => {
     const now = tokyoParts();
     if (!dateValue) return baseTimes();
     if (dateValue < now.date) return [];
@@ -113,6 +113,21 @@
     }
     return baseTimes().filter(item => item.minutes >= earliest);
   };
+  const shortDay = date => date === "2026-12-31" || date === "2027-01-01";
+  const availableTimesFor = date => {
+    const slots = regularTimesFor(date);
+    if (date === "2027-01-02") return slots.filter(slot => slot.minutes >= 660);
+    if (!shortDay(date)) return slots;
+    const course = selectedCourse();
+    const duration = (course?.min || 30) + selectedAddons().reduce((n, item) => n + item.min, 0);
+    // A standalone foot course starts after the complimentary foot bath.
+    const bath = course?.key.startsWith("foot") ? 5 : 0;
+    return slots.filter(({ minutes }) =>
+      (date === "2026-12-31" && minutes < 120) ||
+      (minutes >= 660 && minutes + duration + bath <= 1200)
+    );
+  };
+  window.syaShortDay = shortDay;
   // Presentation only: keep each option's original value for WhatsApp and Apps Script.
   const englishClock = label => {
     const match = String(label || "").match(/^(\d{2}):(\d{2})/);
@@ -382,10 +397,19 @@
   `;
   document.head.append(style);
 
-  $("date")?.addEventListener("change", () => {
+  const refreshSchedule = event => {
+    if (event.target.matches("#date, #course, [data-addon]")) buildTimes();
+  };
+  $("bookingForm").addEventListener("input", refreshSchedule, true);
+  $("bookingForm").addEventListener("change", refreshSchedule, true);
+  window.syaCheckTime = () => {
+    const date = $("date").value;
+    if (!shortDay(date) && date !== "2027-01-02") return true;
     buildTimes();
     updatePreview();
-  });
+    return Boolean($("time").value);
+  };
+  $("date")?.addEventListener("change", updatePreview);
   $("course")?.addEventListener("change", updatePreview);
   $("bookingForm").addEventListener("submit", event => {
     if (bookingMode !== "web") return;

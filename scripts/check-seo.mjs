@@ -88,8 +88,8 @@ if (!/viewBox=["']0 0 512 512["']/.test(logoSvg) || !logoSvg.includes("身悠晏
 }
 for (const file of ["index.html", "shop.html", "en/index.html", "zh/index.html", "ko/index.html"]) {
   const html = indexableHtml[file];
-  if (!html.includes('"validFrom":"2027-01-01"') || !html.includes('"validThrough":"2027-01-01"')) {
-    fail(file, "LocalBusiness structured data is missing January 1 closure override");
+  if (!html.includes('"validFrom":"2026-12-31"') || !html.includes('"validThrough":"2027-01-01"')) {
+    fail(file, "LocalBusiness structured data is missing New Year short hours override");
   }
   if (!html.includes(`"logo":"${logoPath}"`)) fail(file, "LocalBusiness structured data is missing the official square logo");
 }
@@ -99,8 +99,8 @@ for (const file of ["zh/index.html", "ko/index.html"]) {
 }
 
 const multilingualClarityChecks = {
-  "zh/index.html": ["支付方式：</strong>现金、信用卡、PayPay", "1月1日休息"],
-  "ko/index.html": ["결제 방법:</strong> 현금, 신용카드, PayPay", "1월 1일 휴무"],
+  "zh/index.html": ["支付方式：</strong>现金、信用卡、PayPay", "12月31日、1月1日营业时间为11:00–20:00"],
+  "ko/index.html": ["결제 방법:</strong> 현금, 신용카드, PayPay", "12월 31일·1월 1일 11:00~20:00"],
   "en/haneda-kamata-massage.html": ["in-store relaxation salon in Kamata", "do not provide hotel or outcall services", "the evening before a flight", "Latest requested start: 1:00 AM (25:00)", "Popular courses and prices", "Getting here from Haneda Airport", "the evening before a morning flight", "select 2 guests", "mode=whatsapp", "about a 10-minute walk away", "Keikyu Kamata Asuto shopping street", "Walking route from Keikyu Kamata"],
   "en/late-night-massage-kamata.html": ["in-store salon in Kamata", "do not provide hotel or outcall services", "All courses can request a start time through 1:00 AM the next day (25:00)"]
 };
@@ -181,19 +181,19 @@ for (const required of ["labels.course", "labels.date", "labels.time", "labels.g
 }
 
 for (const phrase of ["Open daily","毎日営業","每天营业","매일 영업","Private room space","個室空間"]) { if (booking.includes(phrase)) fail("booking.html", `stale raw booking claim remains: ${phrase}`); }
-for (const phrase of ["予約時刻ではなく実際のご来店時刻が基準です","arrive at or after 11:00 PM","1月1日休み","半個室の施術スペース","Semi-private treatment spaces","半独立护理空间","반개방형 관리 공간"]) { if (!booking.includes(phrase)) fail("booking.html", `truthful raw booking wording missing: ${phrase}`); }
+for (const phrase of ["予約時刻ではなく実際のご来店時刻が基準です","arrive at or after 11:00 PM",'"opens":"11:00","closes":"20:00","validFrom":"2026-12-31"',"半個室の施術スペース","Semi-private treatment spaces","半独立护理空间","반개방형 관리 공간"]) { if (!booking.includes(phrase)) fail("booking.html", `truthful raw booking wording missing: ${phrase}`); }
 if (booking.includes("isLate()")) fail("booking.html", "selected booking time must not calculate or append the late-night fee");
 for (const file of ["index.html","shop.html","en/index.html"]) { const html=indexableHtml[file]; for (const image of ["shop-front.jpg","premium-seitai.webp","menu-aroma-back.webp","menu-foot-close.webp","head-scalp-care.webp"]) if (!html.includes(image)) fail(file, `LocalBusiness representative image missing: ${image}`); }
 const legacyCloseout = await read("assets/site-closeout.js");
 for (const stale of ["body-shoulder-care-new.webp","aroma-leg-care-new.webp","Open daily","Private room space","patchMenu","patchFaq"]) if (legacyCloseout.includes(stale)) fail("assets/site-closeout.js", `legacy compatibility shim still contains stale DOM patch: ${stale}`);
 
 const spaceWordingLocks = {
-  "index.html": ["個室仕様の施術スペース"],
-  "shop.html": ["個室仕様の施術スペース", "三方を壁で仕切った個室仕様の施術スペースです。入口はカーテンになっています。"],
-  "faq.html": ["個室ですか？", "三方を壁で仕切った個室仕様の施術スペースです。入口はカーテンになっています。"],
+  "index.html": ["半個室（入口はカーテン）"],
+  "shop.html": ["半個室（入口はカーテン）", "三方を壁で仕切った半個室です。入口はカーテンになっています。"],
+  "faq.html": ["個室ですか？", "三方を壁で仕切った半個室です。入口はカーテンになっています。"],
   "en/index.html": ["Semi-private treatment spaces"],
-  "zh/index.html": ["独立护理空间", "三面由隔断墙分隔，入口使用帘子"],
-  "ko/index.html": ["독립형 관리 공간", "세 면은 벽으로 구분되어 있고 입구는 커튼으로 되어 있습니다."]
+  "zh/index.html": ["半独立护理空间", "三面由隔断墙分隔，入口使用帘子"],
+  "ko/index.html": ["반개방형 관리 공간", "세 면은 벽으로 구분되어 있고 입구는 커튼으로 되어 있습니다."]
 };
 for (const [file, phrases] of Object.entries(spaceWordingLocks)) requireFragments(file, indexableHtml[file], phrases, "private-space wording");
 for (const phrase of ["半個室の施術スペース","Semi-private treatment spaces","半独立护理空间","반개방형 관리 공간"]) if (!bookingMode.includes(phrase)) fail("assets/booking-mode.js", `booking runtime space wording missing: ${phrase}`);
@@ -258,10 +258,10 @@ for (const file of ["shop.html", "faq.html"]) {
 if (indexableHtml["shop.html"].includes("完整な")) fail("shop.html", "mixed-language WhatsApp helper copy remains");
 
 const jpExposureLocks = {
-  "index.html": ["蒲田のマッサージ・リラクゼーション", "マッサージ・", "個室仕様の施術スペース", "男性のお客様も歓迎"],
+  "index.html": ["蒲田のマッサージ・リラクゼーション", "マッサージ・", "半個室（入口はカーテン）", "男性のお客様も歓迎"],
   "ashitsubo-fukurahagi.html": ["足裏マッサージ", "足つぼ", "ふくらはぎマッサージ", "足裏リフレクソロジー", "45分3,980円", "無料の足湯", "足裏マッサージ・足つぼの口コミを確認できます"],
-  "bodycare-kamata.html": ["蒲田でもみほぐし・整体ボディケア", "整体ボディケア", "個室仕様", "エレベーター", "60分4,500円", "施術着は無料", "整体・もみほぐしの口コミを確認できます"],
-  "aroma-oil-kamata.html": ["オイルマッサージ", "アロマリンパ", "アロママッサージ", "個室仕様", "エレベーター", "60分5,500円", "6種の香り", "アロママッサージ・オイルマッサージの口コミを確認できます"]
+  "bodycare-kamata.html": ["蒲田でもみほぐし・整体ボディケア", "整体ボディケア", "半個室（入口はカーテン）", "エレベーター", "60分4,500円", "施術着は無料", "整体・もみほぐしの口コミを確認できます"],
+  "aroma-oil-kamata.html": ["オイルマッサージ", "アロマリンパ", "アロママッサージ", "半個室（入口はカーテン）", "エレベーター", "60分5,500円", "6種の香り", "アロママッサージ・オイルマッサージの口コミを確認できます"]
 };
 for (const [file, phrases] of Object.entries(jpExposureLocks)) requireFragments(file, indexableHtml[file], phrases, "Japanese money-keyword coverage");
 
@@ -273,24 +273,24 @@ for (const [file, html] of Object.entries(indexableHtml)) {
 if (sitemapUrls.length !== 22) fail("sitemap.xml", `expected 22 indexable URLs after Japanese money-page expansion, found ${sitemapUrls.length}`);
 
 const expectedLastmod = {
-  "https://shinyuuan.jp/": "2026-12-13",
-  "https://shinyuuan.jp/menu.html": "2026-12-13",
-  "https://shinyuuan.jp/en/menu.html": "2026-12-13",
-  "https://shinyuuan.jp/zh/menu.html": "2026-12-13",
-  "https://shinyuuan.jp/ko/menu.html": "2026-12-13",
-  "https://shinyuuan.jp/ashitsubo-fukurahagi.html": "2026-10-07",
-  "https://shinyuuan.jp/bodycare-kamata.html": "2026-10-07",
-  "https://shinyuuan.jp/aroma-oil-kamata.html": "2026-10-07",
-  "https://shinyuuan.jp/kamata-late-night.html": "2026-10-07",
-  "https://shinyuuan.jp/shop.html": "2026-10-06",
-  "https://shinyuuan.jp/faq.html": "2026-10-07",
-  "https://shinyuuan.jp/en/": "2026-12-13",
-  "https://shinyuuan.jp/zh/": "2026-12-13",
-  "https://shinyuuan.jp/ko/": "2026-12-13",
-  "https://shinyuuan.jp/en/late-night-massage-kamata.html": "2026-12-13",
-  "https://shinyuuan.jp/en/haneda-kamata-massage.html": "2026-12-13",
-  "https://shinyuuan.jp/en/foot-massage-kamata.html": "2026-12-13",
-  "https://shinyuuan.jp/headspa-kamata.html": "2026-10-07"
+  "https://shinyuuan.jp/": "2026-12-30",
+  "https://shinyuuan.jp/menu.html": "2026-12-30",
+  "https://shinyuuan.jp/en/menu.html": "2026-12-30",
+  "https://shinyuuan.jp/zh/menu.html": "2026-12-30",
+  "https://shinyuuan.jp/ko/menu.html": "2026-12-30",
+  "https://shinyuuan.jp/ashitsubo-fukurahagi.html": "2026-12-30",
+  "https://shinyuuan.jp/bodycare-kamata.html": "2026-12-30",
+  "https://shinyuuan.jp/aroma-oil-kamata.html": "2026-12-30",
+  "https://shinyuuan.jp/kamata-late-night.html": "2026-12-30",
+  "https://shinyuuan.jp/shop.html": "2026-12-30",
+  "https://shinyuuan.jp/faq.html": "2026-12-30",
+  "https://shinyuuan.jp/en/": "2026-12-30",
+  "https://shinyuuan.jp/zh/": "2026-12-30",
+  "https://shinyuuan.jp/ko/": "2026-12-30",
+  "https://shinyuuan.jp/en/late-night-massage-kamata.html": "2026-12-30",
+  "https://shinyuuan.jp/en/haneda-kamata-massage.html": "2026-12-30",
+  "https://shinyuuan.jp/en/foot-massage-kamata.html": "2026-12-30",
+  "https://shinyuuan.jp/headspa-kamata.html": "2026-12-30"
 };
 for (const [url, expectedDate] of Object.entries(expectedLastmod)) {
   const escaped = url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

@@ -162,10 +162,10 @@ for (const rel of ["shop.html","faq.html","en/index.html","privacy.html"]) {
   }
 }
 
-for (const rel of ["zh/index.html","ko/index.html"]) {
+for (const rel of ["index.html","shop.html","booking.html","en/index.html","zh/index.html","ko/index.html","en/menu.html","zh/menu.html","ko/menu.html"]) {
   const html = await readFile(path.join(root, rel), "utf8");
-  for (const marker of ['"opens":"00:00"', '"closes":"00:00"', '"validFrom":"2027-01-01"', '"validThrough":"2027-01-01"']) {
-    if (!html.includes(marker)) report(path.join(root, rel), `January 1 closure schema missing: ${marker}`);
+  if (!html.includes('"opens":"11:00","closes":"20:00","validFrom":"2026-12-31","validThrough":"2027-01-01"')) {
+    report(path.join(root, rel), "New Year short hours missing or mismatched");
   }
 }
 

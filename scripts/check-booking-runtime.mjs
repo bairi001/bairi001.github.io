@@ -76,8 +76,11 @@ try {
     requireText(english.stdout, 'data-night-display="1:00 AM · Aug 19 (next day)"', "English next-day option shows the actual date");
     requireText(english.stdout, 'data-night-submitted-value="1500|01:00 (next day)"', "English visible label does not change Apps Script payload");
     requireText(english.stdout, 'data-night-summary="Wednesday, August 19, 2026 at 1:00 AM (JST)"', "English summary shows real next-day date");
+    requireText(english.stdout, 'data-dec-short="1140|19:00"', "Dec 31 aroma60 finishes by 20:00");
+    requireText(english.stdout, 'data-jan-short="1140|19:00"', "Jan 1 aroma60 finishes by 20:00");
+    requireText(english.stdout, 'data-jan-regular="1500|01:00 (next day)"', "Jan 2 regular schedule");
     requireText(english.stdout, 'data-rollover-display="1:00 AM · Jan 1 (next day)"', "Dec 31 dropdown rolls into January 1");
-    requireText(english.stdout, 'data-rollover-summary="Friday, January 1, 2027 at 1:00 AM (JST)"', "December-to-January full-date summary");
+    requireText(english.stdout, 'data-rollover-summary="Saturday, January 1, 2028 at 1:00 AM (JST)"', "December-to-January full-date summary");
   }
 
   const baseUrl = `${rootUrl}&lang=ja`;
