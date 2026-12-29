@@ -55,10 +55,11 @@ const COURSE_GROUPS = [
   { key: "foot", items: [{ key: "foot45", price: 3980, ja: "足45", en: "Foot45", zh: "足45", ko: "발45" }] },
   { key: "aroma", items: [
     { key: "aroma30", price: 2980, ja: "アロマ30", en: "Aroma30", zh: "精油30", ko: "아로마30" },
-    { key: "aroma60", price: 5500, ja: "アロマ60", en: "Aroma60", zh: "精油60", ko: "아로마60" }
+    { key: "aroma60", min: 60, price: 5500, ja: "アロマ60", en: "Aroma60", zh: "精油60", ko: "아로마60" }
   ] }
 ];
 const ADDONS = [];
+const selectedAddons = () => ADDONS;
 const NOMINATIONS = [{ key: "none", price: 0, ja: "なし", en: "none", zh: "无", ko: "없음" }];
 const $ = id => document.getElementById(id);
 const money = value => `¥${value}`;
@@ -133,7 +134,7 @@ const savedDate = $("date").value;
 if (nightOption) $("time").value = nightOption.value;
 document.documentElement.dataset.nightSummary = window.syaBookingEnglishStart?.()?.summary || "";
 const holidayCourse = $("course").value;
-$("course").value = "body60";
+$("course").value = "aroma60";
 for (const [date, key] of [["2026-12-31", "decShort"], ["2027-01-01", "janShort"], ["2027-01-02", "janRegular"]]) {
   $("date").value = date;
   $("date").dispatchEvent(new Event("change", { bubbles: true }));
