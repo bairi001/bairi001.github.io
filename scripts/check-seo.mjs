@@ -193,7 +193,7 @@ const spaceWordingLocks = {
   "faq.html": ["個室ですか？", "三方を壁で仕切った半個室です。入口はカーテンになっています。"],
   "en/index.html": ["Semi-private treatment spaces"],
   "zh/index.html": ["半独立护理空间", "三面由隔断墙分隔，入口使用帘子"],
-  "ko/index.html": ["독립형 관리 공간", "세 면은 벽으로 구분되어 있고 입구는 커튼으로 되어 있습니다."]
+  "ko/index.html": ["반개방형 관리 공간", "세 면은 벽으로 구분되어 있고 입구는 커튼으로 되어 있습니다."]
 };
 for (const [file, phrases] of Object.entries(spaceWordingLocks)) requireFragments(file, indexableHtml[file], phrases, "private-space wording");
 for (const phrase of ["半個室の施術スペース","Semi-private treatment spaces","半独立护理空间","반개방형 관리 공간"]) if (!bookingMode.includes(phrase)) fail("assets/booking-mode.js", `booking runtime space wording missing: ${phrase}`);
