@@ -124,7 +124,7 @@ assert(combinationsChecked===28,"7 combination courses per language");
 console.log("28 combination rows checked, 28 same-total counterexamples rejected in memory.");
 assert(total===68,"four-language course count");
 const en=await read("en/menu.html"),ja=await read("menu.html");
-assert(en.includes("<h3>Extended Aroma Oil</h3>")&&en.includes("<h3>Aroma Oil</h3>")&&en.includes('<span class="v2-nowrap">Closed Jan 1</span>'),"EN headings and closure");
+assert(en.includes("<h3>Extended Aroma Oil</h3>")&&en.includes("<h3>Aroma Oil</h3>")&&en.includes('Dec 31 &amp; Jan 1: 11 AM–8 PM'),"EN headings and holiday hours");
 assert(en.includes('class="v2-button v2-outline v2-desktop-wa"'),"EN redundant mobile WhatsApp class");
 assert(ja.includes("全17コース")&&ja.includes('data-shown="件表示"'),"JA filter count wording");
 const booking=await read("booking.html");
@@ -145,7 +145,7 @@ const version="20261212-m2";
 for(const file of pages){
  const html=await readFile(file,"utf8");
  for (const [,asset,suffix] of html.matchAll(/<script\b[^>]*src="[^"]*assets\/(language-routing|booking-mode|booking-mobile-preview)\.js([^"]*)"/g)) {
-  assert(suffix==="?v="+version,path.relative(root,file)+" inconsistent version on "+asset);
+  assert(suffix==="?v="+(asset==="language-routing" ? version : "20261230-h1"),path.relative(root,file)+" inconsistent version on "+asset);
   sharedScripts.add(asset);
  }
  for(const m of html.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>|<article\b[^>]*>[\s\S]*?<\/article>|<div class="premium-alt-booking"[^>]*>[\s\S]*?<\/div>|\{key:"recovery70"[^}]+\}/g)){

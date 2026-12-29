@@ -132,7 +132,15 @@ document.documentElement.dataset.noonDisplay = dayOption?.textContent || "";
 const savedDate = $("date").value;
 if (nightOption) $("time").value = nightOption.value;
 document.documentElement.dataset.nightSummary = window.syaBookingEnglishStart?.()?.summary || "";
-$("date").value = "2026-12-31";
+const holidayCourse = $("course").value;
+$("course").value = "body60";
+for (const [date, key] of [["2026-12-31", "decShort"], ["2027-01-01", "janShort"], ["2027-01-02", "janRegular"]]) {
+  $("date").value = date;
+  $("date").dispatchEvent(new Event("change", { bubbles: true }));
+  document.documentElement.dataset[key] = [...$("time").options].at(-1).value;
+}
+$("course").value = holidayCourse;
+$("date").value = "2027-12-31";
 $("date").dispatchEvent(new Event("change", { bubbles: true }));
 const rolloverOption = [...$("time").options].find(option => option.value === "1500|01:00 (next day)");
 document.documentElement.dataset.rolloverDisplay = rolloverOption?.textContent || "";
