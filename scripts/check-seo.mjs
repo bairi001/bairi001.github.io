@@ -161,7 +161,7 @@ if (indexableHtml["en/late-night-massage-kamata.html"]?.includes("Final availabi
 
 const menu = indexableHtml["menu.html"];
 if ((menu.match(/HotPepperでこのメニューを見る/g) || []).length !== 0) fail("menu.html", "repeated per-menu HotPepper CTA has returned");
-for (const image of ["premium-seitai.webp", "menu-aroma-back.webp", "head-scalp-care.webp", "body-shoulder-press.webp", "aroma-leg-care-new.webp", "menu-foot-close.webp", "foot-pressure.webp"]) {
+for (const image of ["course-body-foot-90.jpg", "course-aroma-foot-90.webp", "course-body-care-60.webp", "course-body-foot-60.webp", "menu-foot-reflexology.webp", "menu-body-care.webp", "menu-aroma-oil.webp", "menu-head-care.webp"]) {
   if (!menu.includes(image)) fail("menu.html", `new treatment image is not statically referenced: ${image}`);
 }
 
@@ -273,23 +273,24 @@ for (const [file, html] of Object.entries(indexableHtml)) {
 if (sitemapUrls.length !== 22) fail("sitemap.xml", `expected 22 indexable URLs after Japanese money-page expansion, found ${sitemapUrls.length}`);
 
 const expectedLastmod = {
-  "https://shinyuuan.jp/": "2026-12-30",
-  "https://shinyuuan.jp/menu.html": "2026-12-30",
-  "https://shinyuuan.jp/en/menu.html": "2026-12-30",
-  "https://shinyuuan.jp/zh/menu.html": "2026-12-30",
-  "https://shinyuuan.jp/ko/menu.html": "2026-12-30",
-  "https://shinyuuan.jp/ashitsubo-fukurahagi.html": "2026-12-30",
-  "https://shinyuuan.jp/bodycare-kamata.html": "2026-12-30",
+  "https://shinyuuan.jp/recruit.html": "2027-01-02",
+  "https://shinyuuan.jp/": "2027-01-02",
+  "https://shinyuuan.jp/menu.html": "2027-01-02",
+  "https://shinyuuan.jp/en/menu.html": "2027-01-02",
+  "https://shinyuuan.jp/zh/menu.html": "2027-01-02",
+  "https://shinyuuan.jp/ko/menu.html": "2027-01-02",
+  "https://shinyuuan.jp/ashitsubo-fukurahagi.html": "2027-01-02",
+  "https://shinyuuan.jp/bodycare-kamata.html": "2027-01-02",
   "https://shinyuuan.jp/aroma-oil-kamata.html": "2026-12-30",
   "https://shinyuuan.jp/kamata-late-night.html": "2026-12-30",
   "https://shinyuuan.jp/shop.html": "2026-12-30",
   "https://shinyuuan.jp/faq.html": "2026-12-30",
-  "https://shinyuuan.jp/en/": "2026-12-30",
-  "https://shinyuuan.jp/zh/": "2026-12-30",
-  "https://shinyuuan.jp/ko/": "2026-12-30",
+  "https://shinyuuan.jp/en/": "2027-01-02",
+  "https://shinyuuan.jp/zh/": "2027-01-02",
+  "https://shinyuuan.jp/ko/": "2027-01-02",
   "https://shinyuuan.jp/en/late-night-massage-kamata.html": "2026-12-30",
   "https://shinyuuan.jp/en/haneda-kamata-massage.html": "2026-12-30",
-  "https://shinyuuan.jp/en/foot-massage-kamata.html": "2026-12-30",
+  "https://shinyuuan.jp/en/foot-massage-kamata.html": "2027-01-02",
   "https://shinyuuan.jp/headspa-kamata.html": "2026-12-30"
 };
 for (const [url, expectedDate] of Object.entries(expectedLastmod)) {
