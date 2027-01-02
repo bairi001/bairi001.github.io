@@ -21,6 +21,12 @@ for (const id of ["applicantName", "contactMethod", "contactValue", "experience"
   requireText("recruit.html", recruit, `id="${id}"`, `${id} field`);
 }
 
+// External job listing is supplemental; primary channels and the form remain intact.
+const entry = recruit.match(/<section class="cta-banner">[\s\S]*?<\/section>/)?.[0] || "";
+const engage = '<a href="https://en-gage.net/shinyuuan_saiyo/" target="_blank" rel="noopener">engage（エンゲージ）で経験者・業務委託の募集要項を見る ↗</a>';
+for(const marker of ['href="#apply"','https://page.line.me/017hlpiu','tel:0368746808',engage]) requireText("recruit.html entry",entry,marker);
+if(!entry.includes(engage) || entry.indexOf(engage)<entry.indexOf('tel:0368746808') || (recruit.match(/https:\/\/en-gage\.net\//g)||[]).length!==1) errors.push("engage must be a single supplemental link below primary contact cards");
+requireText("recruit.html",recruit,"<option>エンゲージ（engage）</option>","optional source attribution");
 const jobLinks = {
   "recruit/contractor.html": "/recruit.html?job=contractor#apply",
   "recruit/full-time.html": "/recruit.html?job=full-time#apply",

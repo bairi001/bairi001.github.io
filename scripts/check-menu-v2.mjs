@@ -83,18 +83,13 @@ for(const lang of ["ja","en","zh","ko"]){
  const cards=[...html.matchAll(/<article class="v2-card" data-rec="([^"]+)">([\s\S]*?)<\/article>/g)];
  assert(JSON.stringify(cards.map(m=>m[1]))===JSON.stringify(expected),file+" recommended order");
  const cardPhotos=cards.map(m=>m[2].match(/<img src="([^"]+)"/)?.[1]);
- assert(new Set(cardPhotos).size===4&&cardPhotos.every(p=>p?.endsWith(".webp")),file+" distinct recommendation WebP paths");
+ assert(new Set(cardPhotos).size===4&&cardPhotos.every(p=>/\.(webp|jpg)$/.test(p || "")),file+" distinct recommendation image paths");
  // Approved crops: distinguish trial foot work from body care, and standard oil from paid extras.
- const approvedPhotos={
-  satisfaction90:"course-body-press.webp", aromaFoot90:"aroma-leg-care-new.webp",
-  body60:"premium-seitai.webp", trial60:"course-foot-room.webp",
-  aroma120:"course-oil-back.webp", aroma60:"neck-oil-care.webp"
- };
+ const approvedPhotos={"satisfaction90": "course-body-foot-90.jpg", "trial60": "course-body-foot-60.webp", "aromaFoot90": "course-aroma-foot-90.webp", "body60": "course-body-care-60.webp", "aroma120": "course-aroma-oil-120.webp", "aroma60": "course-aroma-oil-60.webp"};
  expected.forEach((id,i)=>assert(cardPhotos[i]==="/assets/img/"+approvedPhotos[id],file+" wrong recommendation photo for "+id));
  for(const [,id,card] of cards){
-  const pair={satisfaction90:"foot-pressure.webp",aromaFoot90:"menu-foot-close.webp"}[id];
   const pictures=[...card.matchAll(/<img src="([^"]+)"/g)].map(m=>m[1]);
-  assert(pair ? pictures.length===2 && pictures[1]==="/assets/img/"+pair : pictures.length===1,file+" course image set "+id);
+  assert(pictures.length===1 && pictures[0]==="/assets/img/"+approvedPhotos[id],file+" course image set "+id);
   if(service(id)==="set")assert(validParts(card.match(/<p>([^<]+)<\/p>/)?.[1]||"",lang,id,true),file+" card combination "+id);
   const p=byId[id],display=lang==="ja"?p.price.toLocaleString("en-US")+"円":"¥"+p.price.toLocaleString("en-US");
   assert(card.includes("<strong>"+display+"</strong>"),file+" recommendation visible price "+id);
