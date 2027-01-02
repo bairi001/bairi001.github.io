@@ -1,0 +1,17 @@
+/* Recruitment branding: scoped to recruitment pages; preserve application behavior. */
+body.recruit-brand{--rp-ink:#153d37;--rp-green:#153d37;--rp-green2:#275c51;--rp-soft:#f1f4ef;--rp-paper:#fbf9f4;--rp-line:rgba(21,61,55,.2);background:#fbf9f4;color:#153d37}
+.recruit-brand .site-header{background:#fbf9f4!important;border-bottom:1px solid #dedbd1!important;box-shadow:none}
+.recruit-brand .site-header::before,.recruit-brand .site-header::after{display:none}
+.recruit-brand .site-logo{display:flex;align-items:center;gap:8px}
+.recruit-brand .site-logo .seal{width:30px;height:34px;flex:none;color:#a27537}
+.recruit-brand .site-logo .logo-mark{color:#153d37}
+.recruit-brand .site-logo .logo-divider{background:#c5bbab}
+.recruit-brand .rp-hero{background:#fbf9f4}
+.recruit-brand .rp-hero::before,.recruit-brand .rp-hero::after{display:none}
+.recruit-brand .rp-section-soft{background:#f1f4ef}
+.recruit-brand .rp-hero-card,.recruit-brand .rp-route,.recruit-brand .rp-photo{border-radius:8px;box-shadow:0 8px 24px rgba(21,61,55,.06)}
+.recruit-brand.recruit-landing{padding-top:var(--header-h)}
+.recruit-brand .rp-hero h1{font-size:clamp(1.9rem,3.3vw,2.9rem);text-wrap:balance}
+.recruit-brand .rp-photo img{object-fit:contain;background:#f1f4ef}
+@media(max-width:640px){.recruit-brand .site-logo .seal{width:24px;height:28px}.recruit-brand .site-logo .logo-tagline{display:none}}
+@media(max-width:640px){.recruit-brand .rp-hero h1{font-size:clamp(1.4rem,6.8vw,1.75rem);line-height:1.45;letter-spacing:.02em}}

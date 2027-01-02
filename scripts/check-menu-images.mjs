@@ -10,7 +10,7 @@ const menu=await text("menu.html");
 const option=section(menu,"option");if(!option || option.includes("<img") || (option.match(/class="option-card"/g)||[]).length!==6)fail("six text-only option cards required");const mains=["set","foot","bodycare","aroma","head"].map(id=>section(menu,id)).join("\n");if(mains.includes("leg-option-care-new.webp"))fail("leg oil photo used as main image");if(!menu.includes(".menu-photo img{filter:none!important}"))fail("menu main photos must preserve source clarity");
 const home=await text("index.html");
 function serviceCard(html,num){const marker=`<div class="service-card-num">Service ${num}</div>`;const pos=html.indexOf(marker);if(pos<0)return"";const start=html.lastIndexOf('<article class="service-card">',pos);const end=html.indexOf('</article>',pos);return start>=0&&end>=0?html.slice(start,end+10):""}
-const serviceLocks={"01":"menu-foot-reflexology.webp","02":"home-service02-pair-room-v2-20260921.webp","03":"menu-aroma-back.webp"};
+const serviceLocks={"01":"menu-foot-reflexology.webp","02":"home-service02-pair-room-v2-20260921.webp","03":"course-aroma-oil-120.webp"};
 for(const[num,image]of Object.entries(serviceLocks)){const card=serviceCard(home,num);if(!card)fail(`home Service ${num} card missing`);else if(!card.includes(image))fail(`home Service ${num} must use ${image}`);}
 const pairFile="assets/img/home-service02-pair-room-v2-20260921.webp";
 try{
@@ -41,11 +41,16 @@ for (const [key,m] of Object.entries(approved)) {
   const small=await bin("assets/img/"+m.responsive.file);
   if(createHash("sha256").update(small).digest("hex")!==m.responsive.sha256 || dims(small).join("x")!=="640x480" || small.length>=m.responsive.bytes+1 || small.length>100000)fail(key+" responsive photo mismatch");
   if(m.file.endsWith(".webp")&&dims(b).join("x")!==[m.width,m.height].join("x"))fail(key+" dimensions mismatch");
+  if(m.file.endsWith(".jpg")&&(b[0]!==255||b[1]!==216))fail(key+" incorrect JPEG signature");
+  if(m.width>=1200 && (m.width>1200||m.file.endsWith(".jpg"))){
+    const medium=m.file.replace(/\.(webp|jpg)$/,"-1200.webp"), mb=await bin("assets/img/"+medium);
+    if(dims(mb).join("x")!=="1200x900"||mb.length>250000)fail(key+" responsive 1200w image invalid");
+  }
 }
 function checkPhoto(b,key,lang,label){
   const m=approved[key], imgs=[...b.matchAll(/<img\b[^>]*>/g)].map(x=>x[0]);
   if(!m||imgs.length!==1){fail(label+" must use exactly one approved source image");return;}
-  for(const part of ['src="/assets/img/'+m.file+'"','width="'+m.width+'"','height="'+m.height+'"','alt="'+expectedAlts[lang][key]+'"','srcset="/assets/img/'+m.responsive.file+' 640w, /assets/img/'+m.file+' '+m.width+'w"'])if(!imgs[0].includes(part))fail(label+" mismatch "+part);
+  for(const part of ['src="/assets/img/'+m.file+'"','width="'+m.width+'"','height="'+m.height+'"','alt="'+expectedAlts[lang][key]+'"',('srcset="/assets/img/'+m.responsive.file+' 640w, '+(m.width>1200?'/assets/img/'+m.file.replace(/\.webp$/,"-1200.webp")+' 1200w, ':'')+'/assets/img/'+(m.file.endsWith(".jpg")?m.file.replace(/\.jpg$/,"-1200.webp"):m.file)+' '+m.width+'w"')])if(!imgs[0].includes(part))fail(label+" mismatch "+part);
 }
 for(const lang of ["ja","en","zh","ko"])for(const page of ["index","menu"]){
   const f=(lang==="ja"?"":lang+"/")+page+".html", h=await text(f);
@@ -56,6 +61,7 @@ for(const lang of ["ja","en","zh","ko"])for(const page of ["index","menu"]){
     const b=section(h,key), photo=b.match(/<div class="menu-photo">([\s\S]*?)<\/div>/)?.[1]||"";
     checkPhoto(photo,key,lang,f+" "+key);
   }
+  if(!h.includes("(max-width: 880px) calc((100vw - 52px) / 2)"))fail(f+" tablet card sizes must match two-column breakpoint");
   if(h.includes('src="/assets/img/foot-pressure.webp"'))fail(f+" old orange foot photo present");
 }
 
